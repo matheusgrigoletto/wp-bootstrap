@@ -1,0 +1,71 @@
+# ==============================================================================
+# {{CLIENT_NAME}} — .gitignore (WordPress com core versionado no repositório)
+# ==============================================================================
+# Core do WP, tema customizado (wp-content/themes/{{THEME_SLUG}}/), plugins do
+# projeto, traduções pt_BR e .htaccess SÃO versionados para facilitar clone.
+
+# --- Configurações locais e segredos ------------------------------------------
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+!.env.example
+
+# --- Conteúdo dinâmico, uploads, cache e manutenção do WordPress --------------
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/cache/
+wp-content/backup-db/
+wp-content/backups/
+wp-content/backups-dup-lite/
+wp-content/backups-dup-pro/
+wp-content/duplicator-backups/
+wp-snapshots/
+wp-content/ai1wm-backups/
+wp-content/w3tc-config/
+wp-content/advanced-cache.php
+wp-content/db.php
+wp-content/object-cache.php
+wp-content/debug.log
+wp-content/languages/*.tmp
+sitemap.xml
+sitemap.xml.gz
+.maintenance
+
+# --- Pacotes, bancos e arquivos temporários -----------------------------------
+*.zip
+*.tar.gz
+*.sql
+*.sql.gz
+*.log
+*.bak
+*.swp
+*.swo
+*~
+
+# --- Node / Ferramentas de build e lint ---------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+wp-content/themes/{{THEME_SLUG}}/assets/js/*.map
+
+# --- Sistema operacional ------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- IDEs e editores ----------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.sublime-project
+*.sublime-workspace

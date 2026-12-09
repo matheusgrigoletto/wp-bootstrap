@@ -1,0 +1,73 @@
+# wp-bootstrap
+
+Kit reutilizável de inicialização de projetos **WordPress** (padrão **apêbrands**), combinando um playbook executável para agentes de IA ([`INIT.md`](./INIT.md)) com templates prontos de infraestrutura, tema modular, Design System `100% rem`, SEO, cache nativo sem plugins e scripts WP-CLI.
+
+---
+
+## Como usar em um novo projeto
+
+### Opção 1 — Referenciando direto da pasta central *(recomendada)*
+Mantenha este repositório clonado em `~/Sites/personal/wp-bootstrap/` e, no 1º prompt dentro da pasta do novo projeto (seja front-end puro HTML/CSS/JS ou um esboço de tema WordPress), instrua o agente:
+
+> *"Leia `~/Sites/personal/wp-bootstrap/INIT.md`, analise esta pasta e siga a Fase 0 antes de criar ou alterar qualquer arquivo."*
+
+### Opção 2 — Copiando temporariamente para o projeto
+Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiado pelo `INIT.md` e **remova a pasta `wp-bootstrap/` antes do commit inicial** do cliente.
+
+---
+
+## O que vem incluído
+
+- **Playbook de Kickoff ([`INIT.md`](./INIT.md)):**
+  - Ficha rápida do projeto e tabela de 11 `{{PLACEHOLDERS}}`;
+  - Fase 0 obrigatória de descoberta e perguntas (MAMP PRO vs. Docker, URL/protocolo, banco, PHP, escopo);
+  - Runbook passo a passo na ordem segura + checklist de Go-Live/Produção.
+- **Infraestrutura e Governança (`templates/repo/`):**
+  - `.gitignore` (core do WP e `.htaccess` versionados; segredos, uploads e backups do Duplicator ignorados);
+  - `.htaccess` (Brotli/Gzip, `mod_expires`, `Cache-Control` imutável, `Vary`, headers de segurança e WordPress rewrite);
+  - `wp-config-sample.php` (`DISALLOW_FILE_EDIT`, `FORCE_SSL_ADMIN`, `WP_POST_REVISIONS`, guia MAMP/Docker);
+  - `biome.json.tmpl` (Biome v2 para JS, CSS, JSON e HTML) e `package.json` (`esbuild` `target: es2019` + Biome + `php -l`);
+  - `docker-compose.yml` + `.env.example` (PHP 8.3 Apache + MariaDB + phpMyAdmin);
+  - `AGENTS.md`, `CLAUDE.md` e `README.md` parametrizados.
+- **Tema Modular (`templates/theme/`):**
+  - Templates base (`style.css`, `functions.php`, `page.php`, `404.php`, `index.php`) + `page-templates/template-privacidade.php` (LGPD);
+  - `inc/setup.php` (sem Gutenberg, limpeza de `<head>`, upload seguro de `.mp4`/`.svg` para admins, `handle_wp_files` no `upgrader_process_complete`, fuso `America/Sao_Paulo` e uploads sem ano/mês);
+  - `inc/defaults.php` (seed idempotente dos campos CMB2 no banco);
+  - `inc/cache.php` (cache nativo em PHP via *transients* + `ETag`/`Last-Modified`/`304` + invalidação automática + toggle `ENABLE_CACHE`);
+  - `inc/seo.php` (favicons front/admin/login, Open Graph, Twitter Card e Schema.org JSON-LD);
+  - `inc/tracking.php` (CMB2 Options Page para GTM, GA4 e Meta Pixel com sanitização estrita de IDs);
+  - `inc/cf7-integration.php` (`wpcf7_autop_or_not` = `false` + seletor CMB2);
+  - `inc/post-types.php` (esqueleto opcional para CPTs e taxonomias);
+  - `inc/admin-customization.php` (tela de login com gradiente flare sem seletor de idiomas, rodapé apêbrands e `admin.css`);
+  - Mini Design System CSS `100% rem` / raiz `100%` (`tokens.css`, `login.css`, `admin.css`) + fontes locais `PlusJakartaSans-*.woff2`.
+- **Scripts WP-CLI (`templates/scripts/`):**
+  - `setup-wp-base.php` — aplica opções regionais, uploads sem ano/mês, permalinks `/%postname%/`, página inicial **Início** e template da **Política de Privacidade**;
+  - `translate-cf7-ptbr.php` — traduz automaticamente todas as 21 mensagens dos formulários Contact Form 7 para `pt-BR`.
+
+---
+
+## Estrutura do Repositório
+
+```text
+wp-bootstrap/
+├── .gitignore
+├── README.md
+├── INIT.md
+└── templates/
+    ├── repo/       # .gitignore, .htaccess, wp-config-sample.php, biome.json.tmpl, package.json, Docker, docs
+    ├── theme/      # Templates PHP, módulos inc/, CSS Design System 100% rem e fontes .woff2 locais
+    └── scripts/    # Scripts idempotentes para wp eval-file
+```
+
+---
+
+## Evolução do Kit
+
+Sempre que um novo projeto revelar uma melhoria recorrente ou lição aprendida:
+1. Atualize o template correspondente em `templates/` mantendo os `{{PLACEHOLDERS}}` padronizados.
+2. Atualize o [`INIT.md`](./INIT.md) se houver mudança no Runbook ou nos gates de qualidade.
+3. Versione usando **Conventional Commits em pt-BR** (ex.: `feat(templates): ...`, `fix(cache): ...`, `docs(init): ...`).
+
+---
+
+Mantido por [Matheus Grigoletto](https://matheusgrigoletto.com/).

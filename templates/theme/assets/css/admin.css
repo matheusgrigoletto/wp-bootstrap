@@ -1,0 +1,396 @@
+/* ==========================================================================
+   {{CLIENT_NAME}} — Tipografia Moderna ({{ADMIN_FONT}}) & UI CMB2 no wp-admin
+   Consome exclusivamente os tokens de tokens.css (100% rem, sem px).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-LatinExt.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Tipografia global do wp-admin (preservando Dashicons e código) ------- */
+body.wp-admin,
+.wp-admin input,
+.wp-admin textarea,
+.wp-admin select,
+.wp-admin button,
+.wp-admin .button,
+.wp-admin h1,
+.wp-admin h2,
+.wp-admin h3,
+.wp-admin h4,
+.wp-admin #adminmenu,
+.wp-admin #wpadminbar *:not(.ab-icon):not(.dashicons) {
+  font-family: var(--font-admin);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wp-admin .dashicons,
+.wp-admin .dashicons-before::before,
+.wp-admin #adminmenu div.wp-menu-image::before,
+.wp-admin #wpadminbar .ab-icon::before,
+.wp-admin #wpadminbar .ab-item::before {
+  font-family: "dashicons", sans-serif;
+}
+
+.wp-admin code,
+.wp-admin pre,
+.wp-admin .CodeMirror {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* --- Metaboxes CMB2 (visual moderno alinhado à marca) --------------------- */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox {
+  margin-bottom: 1.25rem;
+  background-color: var(--admin-surface);
+  border: var(--border-thin) solid var(--admin-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--admin-shadow);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox:hover {
+  border-color: var(--admin-border-strong);
+  box-shadow: var(--admin-shadow-hover);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox .postbox-header {
+  padding: 0.375rem 0.75rem;
+  background-color: var(--admin-surface-header);
+  border-bottom: var(--border-thin) solid var(--admin-border);
+  border-left: 0.25rem solid var(--color-accent);
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox.closed .postbox-header {
+  border-bottom-color: transparent;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox .postbox-header .handlediv .toggle-indicator::before {
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox .postbox-header h2.hndle {
+  padding: 0.625rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox > .inside {
+  margin: 0;
+  padding: 0.75rem 1.5rem 1.5rem;
+  background-color: var(--admin-surface);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox:not(.closed) > .inside {
+  animation: {{PHP_PREFIX}}PanelReveal var(--dur-fast) var(--ease-standard);
+}
+
+/* --- Linhas e rótulos CMB2 ------------------------------------------------ */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-wrap .cmb-row {
+  margin: 0;
+  padding: 1.125rem 0;
+  border-bottom: var(--border-thin) solid var(--admin-border);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-wrap .cmb-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.25rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th {
+  width: 24%;
+  padding: 0.375rem 1.5rem 0 0;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th label {
+  display: block;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--admin-text);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-td {
+  width: 76%;
+  padding: 0;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-metabox-description {
+  margin-top: 0.4375rem;
+  font-size: 0.78125rem;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--admin-text-muted);
+}
+
+/* --- Inputs, textareas e selects ------------------------------------------ */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input[type="text"],
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input[type="email"],
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input[type="url"],
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input[type="number"],
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] textarea,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--admin-text);
+  background-color: var(--admin-surface-soft);
+  border: var(--border-thin) solid var(--admin-border-strong);
+  border-radius: 0.5rem;
+  box-shadow: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input.cmb2-text-small {
+  max-width: 12rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input.cmb2-text-medium {
+  max-width: 26rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] textarea.cmb2-textarea-small {
+  min-height: 4.5rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] input:focus,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] textarea:focus,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] select:focus {
+  background-color: var(--admin-surface);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+/* --- Grupos repetíveis CMB2 (sub-cards) ----------------------------------- */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group {
+  width: 100%;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-group-description .cmb-th {
+  width: 100%;
+  padding: 0 0 0.75rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-repeatable-grouping {
+  margin: 0 0 1rem;
+  background-color: var(--admin-surface-soft);
+  border: var(--border-thin) solid var(--admin-border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-group-title {
+  margin: 0;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background-color: var(--admin-surface-header);
+  border-bottom: var(--border-thin) solid var(--admin-border);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-repeatable-grouping .inside {
+  padding: 0.5rem 1.25rem 1.125rem;
+  background-color: var(--admin-surface-soft);
+}
+
+.wp-admin
+  [id^="{{PHP_PREFIX}}_mb_"]
+  .cmb-repeatable-group
+  .cmb-repeatable-grouping:not(.closed)
+  > .inside {
+  animation: {{PHP_PREFIX}}PanelReveal var(--dur-fast) var(--ease-standard);
+}
+
+@keyframes {{PHP_PREFIX}}PanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-field-list .cmb-row {
+  padding: 0.875rem 0;
+  border-bottom-color: var(--admin-border);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-field-list input,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-field-list textarea,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-field-list select {
+  background-color: var(--admin-surface);
+}
+
+/* --- Botões de ação (adicionar, upload, remover, subir/descer) ------------ */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-add-group-row.button-secondary,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-upload-button.button-secondary {
+  padding: 0.375rem 1rem;
+  min-height: 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-add-group-row.button-secondary:hover,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-add-group-row.button-secondary:focus,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-upload-button.button-secondary:hover,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-upload-button.button-secondary:focus {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-upload-button.button-secondary {
+  margin-top: 0.5rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-remove-group-row.button-secondary {
+  padding: 0.25rem 0.875rem;
+  min-height: 2rem;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--admin-danger);
+  background-color: var(--admin-danger-soft);
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-remove-group-row.button-secondary:hover,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-remove-group-row.button-secondary:focus {
+  color: var(--admin-danger);
+  background-color: var(--admin-surface);
+  border-color: var(--admin-danger);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-shift-rows.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  margin-right: 0.375rem;
+  color: var(--color-brand-dark);
+  background-color: var(--admin-surface);
+  border: var(--border-thin) solid var(--admin-border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-shift-rows.button-secondary:hover,
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-shift-rows.button-secondary:focus {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-repeatable-group .cmb-shift-rows .dashicons {
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* --- Preview de imagem CMB2 file ------------------------------------------ */
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-media-status .img-status {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  display: inline-block;
+  background-color: var(--admin-surface-soft);
+  border: var(--border-thin) solid var(--admin-border);
+  border-radius: 0.625rem;
+}
+
+.wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-media-status .img-status img {
+  max-width: 12rem;
+  height: auto;
+  border-radius: 0.375rem;
+}
+
+@media (max-width: 53.125rem) {
+  .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th,
+  .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-td {
+    width: 100%;
+    float: none;
+    padding-right: 0;
+  }
+
+  .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th {
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox,
+  .wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox > .inside,
+  .wp-admin
+    [id^="{{PHP_PREFIX}}_mb_"]
+    .cmb-repeatable-group
+    .cmb-repeatable-grouping:not(.closed)
+    > .inside {
+    transition: none;
+    animation: none;
+  }
+}
