@@ -10,7 +10,14 @@
     "format": "biome format --write .",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "lint:php": "find wp-content/themes/{{THEME_SLUG}} -name '*.php' -exec php -l {} \\;"
+    "lint:php": "find wp-content/themes/{{THEME_SLUG}} -name '*.php' -exec php -l {} \\;",
+    "gates": "node scripts/gates/run-gates.mjs",
+    "gates:strict": "node scripts/gates/run-gates.mjs --strict",
+    "gate:security": "node scripts/gates/run-gates.mjs security",
+    "gate:wp": "node scripts/gates/run-gates.mjs wp",
+    "gate:frontend": "node scripts/gates/run-gates.mjs frontend",
+    "gate:a11y": "node scripts/gates/run-gates.mjs a11y",
+    "gate:perf": "node scripts/gates/run-gates.mjs perf"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"

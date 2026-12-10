@@ -28,7 +28,10 @@ Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiad
   - `wp-config-sample.php` (`DISALLOW_FILE_EDIT`, `FORCE_SSL_ADMIN`, `WP_POST_REVISIONS`, guia MAMP/Docker);
   - `biome.json.tmpl` (Biome v2 para JS, CSS, JSON e HTML) e `package.json` (`esbuild` `target: es2019` + Biome + `php -l`);
   - `docker-compose.yml` + `.env.example` (PHP 8.3 Apache + MariaDB + phpMyAdmin);
-  - `AGENTS.md`, `CLAUDE.md` e `README.md` parametrizados.
+  - `AGENTS.md`, `CLAUDE.md` e `README.md` parametrizados;
+  - **Quality Gates determinísticos (`scripts/gates/`):** `run-gates.mjs` (`npm run gates` + `gate:security`, `gate:wp`, `gate:frontend`, `gate:a11y`, `gate:perf`, com ganchos opcionais para PHPCS/WPCS, Lighthouse e pa11y) e `guardrail-hook.mjs` (bloqueio duro em core/plugins, bundles `assets/js/` e segredos + confirmação obrigatória para `git commit`/`git push`);
+  - **Skills & Hooks Antigravity (`.agents/`):** 5 skills sob demanda (`wp-security-gate`, `wp-performance-gate`, `wp-architecture-gate`, `frontend-a11y-gate`, `wp-release-gate`) + `hooks.json` de guardrails;
+  - **Comandos, Subagentes & Hooks Claude Code (`.claude/`):** `settings.json`, comandos `/wp-gate`, `/wp-security`, `/wp-perf`, `/wp-arch`, `/wp-a11y` e 4 agentes revisores especializados apontando para a mesma fonte única em `.agents/skills/` e `scripts/gates/`.
 - **Tema Modular (`templates/theme/`):**
   - Templates base (`style.css`, `functions.php`, `page.php`, `404.php`, `index.php`) + `page-templates/template-privacidade.php` (LGPD);
   - `inc/setup.php` (sem Gutenberg, limpeza de `<head>`, upload seguro de `.mp4`/`.svg` para admins, `handle_wp_files` no `upgrader_process_complete`, fuso `America/Sao_Paulo` e uploads sem ano/mês);
@@ -53,10 +56,18 @@ wp-bootstrap/
 ├── .gitignore
 ├── README.md
 ├── INIT.md
+├── .agents/
+│   ├── hooks.json                  # Guardrail de git commit/push no próprio kit
+│   └── skills/wp-bootstrap-init/   # Skill de kickoff e manutenção do wp-bootstrap
+├── .claude/
+│   └── settings.json               # Guardrail equivalente para Claude Code
+├── scripts/
+│   ├── kit-guardrail-hook.mjs      # Hook compartilhado do próprio kit
+│   └── validate-kit.mjs            # Validador automatizado (placeholders, JSON, PHP, JS, smoke tests)
 └── templates/
-    ├── repo/       # .gitignore, .htaccess, wp-config-sample.php, biome.json.tmpl, package.json, Docker, docs
-    ├── theme/      # Templates PHP, módulos inc/, CSS Design System 100% rem e fontes .woff2 locais
-    └── scripts/    # Scripts idempotentes para wp eval-file
+    ├── repo/                       # Infra, docs, scripts/gates/, .agents/ (skills + hooks) e .claude/ (commands + agents + hooks)
+    ├── theme/                      # Templates PHP, módulos inc/, CSS Design System 100% rem e fontes .woff2 locais
+    └── scripts/                    # Scripts idempotentes para wp eval-file
 ```
 
 ---
@@ -66,7 +77,11 @@ wp-bootstrap/
 Sempre que um novo projeto revelar uma melhoria recorrente ou lição aprendida:
 1. Atualize o template correspondente em `templates/` mantendo os `{{PLACEHOLDERS}}` padronizados.
 2. Atualize o [`INIT.md`](./INIT.md) se houver mudança no Runbook ou nos gates de qualidade.
-3. Versione usando **Conventional Commits em pt-BR** (ex.: `feat(templates): ...`, `fix(cache): ...`, `docs(init): ...`).
+3. Rode o validador automatizado do kit antes de encerrar:
+   ```bash
+   node scripts/validate-kit.mjs
+   ```
+4. Versione usando **Conventional Commits em pt-BR** (ex.: `feat(templates): ...`, `fix(cache): ...`, `docs(init): ...`).
 
 ---
 

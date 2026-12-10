@@ -73,11 +73,26 @@ Este documento define a arquitetura, convenções, boas práticas de WordPress e
 
 ---
 
-## 7. Gates Obrigatórios de Qualidade
+## 7. Gates Obrigatórios de Qualidade, Skills & Guardrails
 
+### Execução automatizada (`npm run gates`)
 1. `npm run build:js` (quando houver edição em `src/js/`).
-2. `npm run check` (**Biome:** 0 erros / 0 avisos).
-3. `npm run lint:php` (**PHP 8.3+:** 0 erros de sintaxe em todo o tema).
-4. Zero ocorrências de `px` em `assets/css/` e zero tags HTML cruas em descrições CMB2.
-5. Verificação no ambiente local (`{{LOCAL_URL}}`) em desktop/mobile, login, `wp-admin` e fluxos de formulário.
-6. `git status` limpo de artefatos sensíveis — **sem commit ou push automático**.
+2. `npm run gates` — executa todos os gates determinísticos (`gate:security`, `gate:wp`, `gate:frontend`, `gate:a11y`, `gate:perf`), cobrindo:
+   - **Segurança:** `ABSPATH`, escape/sanitize, SQL `prepare()`, zero HTML cru em CMB2, zero `innerHTML`/eval, segredos fora do Git e headers no `.htaccess`.
+   - **WordPress & Escalabilidade:** `php -l` (PHP 8.3+), prefixo `{{PHP_PREFIX}}_`, anti-patterns de query, tamanho de módulos e hook opcional `phpcs` (WPCS).
+   - **Front-end & Design System:** **Biome** (`0 erros / 0 avisos`), zero `px` em `assets/css/`, `html { font-size: 100%; }`, `prefers-reduced-motion`, sem CDN/`importmap` e bundle `assets/js/` sincronizado.
+   - **Acessibilidade & Performance:** `alt` em `<img>`, `target="_blank"` com `noopener`, `language_attributes()`, skip-link, `:focus-visible`, `inc/cache.php`, `.htaccess`, `filemtime()`, budgets de assets e ganchos opcionais para `lighthouse`/`pa11y` via `--url={{LOCAL_URL}}`.
+3. Verificação no ambiente local (`{{LOCAL_URL}}`) em desktop/mobile, login, `wp-admin` e fluxos de formulário.
+4. `git status` limpo de artefatos sensíveis — **sem commit ou push automático**.
+
+### Skills Sob Demanda (`.agents/skills/`)
+- `wp-security-gate` — Auditoria OWASP/WordPress e hardening.
+- `wp-performance-gate` — Core Web Vitals (LCP/INP/CLS), queries, cache nativo e assets.
+- `wp-architecture-gate` — Boas práticas WP, modularidade, legibilidade e escalabilidade.
+- `frontend-a11y-gate` — WCAG 2.1/2.2 AA, Design System `100% rem` e JS compatível.
+- `wp-release-gate` — Orquestrador pré-entrega / Go-Live com parecer consolidado `PASS / WARN / BLOCK`.
+
+### Guardrails Automáticos (`.agents/hooks.json` e `.claude/settings.json`)
+- Bloqueio automático de edições em `wp-admin/`, `wp-includes/`, `wp-content/plugins/` e bundles gerados em `assets/js/`.
+- Bloqueio de `git add` em arquivos sensíveis (`wp-config.php`, `.env`, `.sql`, `.zip`, `uploads`, backups).
+- Confirmação obrigatória antes de qualquer `git commit` ou `git push`.

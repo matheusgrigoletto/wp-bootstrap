@@ -37,11 +37,17 @@ Site institucional de **{{CLIENT_NAME}}** (`{{PROD_DOMAIN}}`), desenvolvido pela
 ## Comandos Úteis
 
 ```bash
-npm run build:js   # Compila src/js/ → assets/js/ (esbuild target es2019)
-npm run watch:js   # Watch mode durante desenvolvimento
-npm run check      # Lint e formatação Biome (JS, CSS, JSON, HTML)
-npm run check:fix  # Corrige formatação/lint automaticamente com Biome
-npm run lint:php   # Valida sintaxe de todos os arquivos PHP do tema
+npm run build:js       # Compila src/js/ → assets/js/ (esbuild target es2019)
+npm run watch:js       # Watch mode durante desenvolvimento
+npm run check          # Lint e formatação Biome (JS, CSS, JSON, HTML)
+npm run check:fix      # Corrige formatação/lint automaticamente com Biome
+npm run lint:php       # Valida sintaxe de todos os arquivos PHP do tema
+npm run gates          # Executa todos os Quality Gates (segurança, WP, front-end, a11y, perf)
+npm run gate:security  # Apenas gate de segurança & hardening WordPress
+npm run gate:wp        # Apenas gate de PHP, arquitetura WP, CMB2 e escalabilidade
+npm run gate:frontend  # Apenas gate de Biome, 100% rem / 0 px e bundle JS
+npm run gate:a11y      # Apenas gate de acessibilidade estática (WCAG AA)
+npm run gate:perf      # Apenas gate de cache, .htaccess, assets e SEO
 ```
 
 ---

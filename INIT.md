@@ -70,7 +70,8 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 1. **Mover arquivos do tema ANTES de extrair o WP core** (evita sobrescrever `index.php`):
    - Estagiar arquivos iniciais em `_theme_tmp/`, extrair/baixar WordPress na raiz, limpar `.zip`, `hello.php`, `akismet`, temas `Twenty*` e `.DS_Store`, e mover o tema para `wp-content/themes/{{THEME_SLUG}}/`.
 2. Copiar de `wp-bootstrap/templates/repo/` substituindo os placeholders:
-   - `.gitignore`, `.htaccess`, `wp-config-sample.php`, `biome.json.tmpl` (salvar como `biome.json`), `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`.
+   - Raiz: `.gitignore`, `.htaccess`, `wp-config-sample.php`, `biome.json.tmpl` (salvar como `biome.json`), `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`.
+   - Quality Gates & Agentes: `scripts/gates/` (`run-gates.mjs`, `guardrail-hook.mjs`), `.agents/` (`hooks.json` e `skills/*`) e `.claude/` (`settings.json`, `commands/*` e `agents/*`).
    - *(Somente se Docker)*: copiar também `docker-compose.yml` e `.env.example` (criar `.env` local ignorado pelo Git).
 
 ### Passo 2 — Banco, `wp-config.php`, Instalação & Plugins
@@ -118,11 +119,11 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 ### Passo 7 — Cache sem Plugins, Gates & Verificação
 1. Validar `.htaccess` (Brotli/Gzip, `mod_expires`, `Cache-Control` imutável em assets versionados, `Vary`, `FileETag None`, headers de segurança) + `inc/cache.php` (transients de fragmentos para seções estáticas deixando formulários CF7 sempre dinâmicos + `ETag`/`Last-Modified`/`304`).
    - *Nota de produção:* se a hospedagem usar cache de página em servidor (LiteSpeed/Cloudflare APO), basta definir `define( '{{CONST_PREFIX}}_ENABLE_CACHE', false );` no `wp-config.php` de produção.
-2. Executar **todos os gates obrigatórios**:
+2. Executar **todos os gates obrigatórios** (determinísticos + revisão qualitativa):
    - `npm run build:js` (se houver `src/js/`)
-   - `npm run check` (**Biome:** `0 erros / 0 avisos`)
-   - `npm run lint:php` (na versão PHP do servidor: **0 erros** em todos os `.php`)
-   - `grep -rnE "[0-9]px\b" wp-content/themes/{{THEME_SLUG}}/assets/css/` (**0 medidas em `px`**)
+   - `npm run gates` — roda todos os gates automatizados (`gate:security`, `gate:wp`, `gate:frontend`, `gate:a11y`, `gate:perf`), incluindo **Biome** (`0 erros / 0 avisos`), `php -l` na versão PHP do servidor, `0 px` em `assets/css/`, checagens de segurança/CMB2/segredos, acessibilidade estática e performance/cache.
+   - *(Opcional com site local ativo e Lighthouse/pa11y instalados)*: `node scripts/gates/run-gates.mjs --url={{LOCAL_URL}}`
+   - Executar o Release Gate qualitativo via skill `.agents/skills/wp-release-gate/SKILL.md` (no Claude Code: `/wp-gate`) garantindo parecer sem bloqueios (`BLOCK = 0`).
    - Conferir `git status` (nenhum segredo/backup/upload rastreado) — **sem commitar automaticamente**.
 3. Verificar no navegador (`{{LOCAL_URL}}`): front-end desktop e mobile, formulários CF7 → Flamingo, CMB2 pré-populado e editável, tela de login, `wp-admin` (sem Gutenberg, fonte local, metaboxes estilizados, rodapé apêbrands), favicons (site + admin + login), SEO/OG tags e página 404.
 

@@ -10,4 +10,11 @@ Siga integralmente as diretrizes, convenções e gates de qualidade definidos em
 - **Tema customizado:** `wp-content/themes/{{THEME_SLUG}}/` (prefixo `{{PHP_PREFIX}}_`, text-domain `{{THEME_SLUG}}`, Gutenberg off, CMB2 com seed no banco, CF7 + Flamingo + Duplicator).
 - **CSS:** 100% `rem` (zero `px`), `html { font-size: 100%; }` e tokens centralizados em `assets/css/tokens.css`.
 - **JS:** editar apenas em `src/js/` e compilar via `npm run build:js` (`esbuild`, `target: es2019`, sem CDN/`importmap`).
-- **Antes de concluir qualquer alteração:** rodar `npm run check` (Biome) e `npm run lint:php` (PHP 8.3+), e verificar `{{LOCAL_URL}}` sem erros.
+- **Antes de concluir qualquer alteração:** rodar `npm run gates` (Biome + `php -l` + segurança + front-end + a11y + performance) e verificar `{{LOCAL_URL}}` sem erros.
+
+## Comandos, Subagentes e Guardrails (`.claude/`)
+
+- **Comandos slash:** `/wp-gate` (auditoria completa), `/wp-security`, `/wp-perf`, `/wp-arch`, `/wp-a11y`.
+- **Agentes revisores (`.claude/agents/`):** `wp-security-reviewer`, `wp-performance-reviewer`, `wp-architecture-reviewer`, `frontend-a11y-reviewer`.
+- **Guardrails (`.claude/settings.json`):** bloqueio automático em core/plugins, bundles `assets/js/` e segredos; confirmação obrigatória para `git commit` e `git push`.
+- **Fonte única das regras:** `.agents/skills/` e `scripts/gates/run-gates.mjs` (sem duplicação com Antigravity).

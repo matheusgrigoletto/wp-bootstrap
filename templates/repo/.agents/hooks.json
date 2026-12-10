@@ -1,0 +1,16 @@
+{
+  "wp-inviolable-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/gates/guardrail-hook.mjs --agent=antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
