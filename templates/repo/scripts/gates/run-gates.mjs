@@ -734,7 +734,7 @@ function runA11yGate() {
   const missingAlt = [];
   for (const file of templateFiles) {
     const content = readText(file);
-    const imgRegex = /<img\b[^>]*>/gi;
+    const imgRegex = /<img\b(?:<\?(?:php)?[\s\S]*?\?>|[^>])*>/gi;
     let match = imgRegex.exec(content);
     while (match !== null) {
       const tag = match[0];
@@ -766,10 +766,14 @@ function runA11yGate() {
   const unsafeBlank = [];
   for (const file of templateFiles) {
     const content = readText(file);
-    const linkRegex = /<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>/gi;
+    const linkRegex = /<a\b(?:<\?(?:php)?[\s\S]*?\?>|[^>])*>/gi;
     let match = linkRegex.exec(content);
     while (match !== null) {
       const tag = match[0];
+      if (!/\btarget\s*=\s*["']_blank["']/i.test(tag)) {
+        match = linkRegex.exec(content);
+        continue;
+      }
       const hasNoopener = /rel\s*=\s*["'][^"']*\bnoopener\b[^"']*["']/i.test(tag);
       if (!hasNoopener) {
         const lineNum = content.slice(0, match.index).split(/\r?\n/).length;
