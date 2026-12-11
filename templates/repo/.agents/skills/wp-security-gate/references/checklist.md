@@ -4,6 +4,7 @@
 - [ ] Zero alterações em `wp-admin/`, `wp-includes/` ou `wp-content/plugins/*`.
 - [ ] Nenhum segredo versionado (`wp-config.php`, `.env`, dumps `.sql`, `.zip`, `wp-content/uploads/`, backups do Duplicator).
 - [ ] Todos os arquivos em `inc/` e `template-parts/` iniciam com `defined( 'ABSPATH' ) || exit;`.
+- [ ] Temas e plugins padrão do WordPress não utilizados removidos (`ipsum`, `twenty*`, `hello.php`, `akismet`).
 
 ## 2. XSS & Escape Late (PHP + JS)
 - [ ] Todo texto em HTML escapado com `esc_html()` ou `esc_html_e()`.
@@ -28,5 +29,5 @@
 
 ## 5. Servidor & `wp-config.php`
 - [ ] `.htaccess` emite `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` e `Referrer-Policy`.
-- [ ] `wp-config-sample.php` mantém `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true` e `WP_DEBUG_DISPLAY = false`.
+- [ ] `wp-config-sample.php` mantém `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true` e `WP_DEBUG_DISPLAY = false`.
 - [ ] `readme.html`, `license.txt` e `wp-config-sample.php` tratados em produção (`{{PHP_PREFIX}}_handle_wp_files`).

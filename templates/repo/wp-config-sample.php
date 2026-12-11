@@ -40,6 +40,8 @@ define( 'DISALLOW_FILE_EDIT', true );
 // Defina como false apenas se o ambiente local rodar em http:// sem SSL.
 define( 'FORCE_SSL_ADMIN', true );
 define( 'WP_POST_REVISIONS', 10 );
+// Evita reinstalação de temas/plugins padrão (ex.: ipsum, twenty*, akismet, hello.php) em updates do core.
+define( 'CORE_UPGRADE_SKIP_NEW_BUNDLED', true );
 
 // Opcional: defina em par no ambiente local (atualize ou remova ao migrar para produção).
 // define( 'WP_HOME', '{{LOCAL_URL}}' );

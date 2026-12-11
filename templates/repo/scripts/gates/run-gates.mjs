@@ -357,6 +357,31 @@ function runSecurityGate() {
   } else {
     record(domain, "WARN", "sec-htaccess-missing", ".htaccess não encontrado na raiz.");
   }
+
+  // 1.9 Higiene: temas padrão do WordPress não removidos (ex.: ipsum, twenty*)
+  const themesRoot = path.join(ROOT, "wp-content", "themes");
+  if (fs.existsSync(themesRoot)) {
+    const extraThemes = fs
+      .readdirSync(themesRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name !== THEME_SLUG)
+      .map((entry) => `wp-content/themes/${entry.name}/`);
+    if (extraThemes.length > 0) {
+      record(
+        domain,
+        "WARN",
+        "sec-extra-themes",
+        `Temas extras em wp-content/themes/ além de "${THEME_SLUG}" (${extraThemes.length}) — remova temas padrão do WP (ex.: ipsum, twenty*) se não forem utilizados`,
+        extraThemes,
+      );
+    } else {
+      record(
+        domain,
+        "PASS",
+        "sec-extra-themes",
+        `Apenas o tema customizado "${THEME_SLUG}" presente em wp-content/themes/.`,
+      );
+    }
+  }
 }
 
 // =============================================================================

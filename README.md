@@ -25,7 +25,7 @@ Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiad
 - **Infraestrutura e Governança (`templates/repo/`):**
   - `.gitignore` (core do WP e `.htaccess` versionados; segredos, uploads e backups do Duplicator ignorados);
   - `.htaccess` (Brotli/Gzip, `mod_expires`, `Cache-Control` imutável, `Vary`, headers de segurança e WordPress rewrite);
-  - `wp-config-sample.php` (`DISALLOW_FILE_EDIT`, `FORCE_SSL_ADMIN`, `WP_POST_REVISIONS`, guia MAMP/Docker);
+  - `wp-config-sample.php` (`DISALLOW_FILE_EDIT`, `FORCE_SSL_ADMIN`, `WP_POST_REVISIONS`, `CORE_UPGRADE_SKIP_NEW_BUNDLED`, guia MAMP/Docker);
   - `biome.json.tmpl` (Biome v2 para JS, CSS, JSON e HTML) e `package.json` (`esbuild` `target: es2019` + Biome + `php -l`);
   - `docker-compose.yml` + `.env.example` (PHP 8.3 Apache + MariaDB + phpMyAdmin);
   - `AGENTS.md`, `CLAUDE.md` e `README.md` parametrizados;

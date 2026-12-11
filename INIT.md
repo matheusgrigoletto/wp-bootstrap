@@ -55,7 +55,7 @@
 1. **Ambiente local:** Está usando **MAMP PRO**, **Docker** ou outro? Qual versão do PHP (ex.: 8.3)?
 2. **URL e host local:** Qual a URL (`http://` ou `https://`)? O host já está criado ou precisa ser configurado (ex.: usar `templates/repo/docker-compose.yml`)?
 3. **Banco e admin WP:** O banco local já existe? Quais os dados de conexão e as credenciais do admin local (usuário, e-mail e senha)?
-4. **Git e limpeza:** O Git já está iniciado? Podemos apagar eventual `.zip` do WP, `hello.php`, `akismet` e temas padrão (`Twenty*`) após a instalação?
+4. **Git e limpeza:** O Git já está iniciado? Podemos apagar eventual `.zip` do WP, `hello.php`, `akismet` e todos os temas padrão empacotados (`ipsum`, `twenty*` e eventuais novos temas padrão em `wp-content/themes/`) após a instalação?
 5. **Escopo funcional:** Landing Page única, multipáginas, blog ou CPTs? Haverá formulário de contato (CF7 + Flamingo)? Precisa da página de Política de Privacidade/LGPD e da página de Opções para GTM/GA4/Pixel?
 6. **Personalização do painel:** Mantemos **Plus Jakarta Sans** local no `wp-admin` ou prefere outra fonte?
 
@@ -68,14 +68,14 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 
 ### Passo 1 — Organização Base & Core do WordPress
 1. **Mover arquivos do tema ANTES de extrair o WP core** (evita sobrescrever `index.php`):
-   - Estagiar arquivos iniciais em `_theme_tmp/`, extrair/baixar WordPress na raiz, limpar `.zip`, `hello.php`, `akismet`, temas `Twenty*` e `.DS_Store`, e mover o tema para `wp-content/themes/{{THEME_SLUG}}/`.
+   - Estagiar arquivos iniciais em `_theme_tmp/`, extrair/baixar WordPress na raiz, limpar `.zip`, `hello.php`, `akismet`, todos os temas padrão em `wp-content/themes/` (`ipsum`, `twenty*` e futuros temas padrão, mantendo `index.php`) e `.DS_Store`, e mover o tema para `wp-content/themes/{{THEME_SLUG}}/`.
 2. Copiar de `wp-bootstrap/templates/repo/` substituindo os placeholders:
    - Raiz: `.gitignore`, `.htaccess`, `wp-config-sample.php`, `biome.json.tmpl` (salvar como `biome.json`), `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`.
    - Quality Gates & Agentes: `scripts/gates/` (`run-gates.mjs`, `guardrail-hook.mjs`), `.agents/` (`hooks.json` e `skills/*`) e `.claude/` (`settings.json`, `commands/*` e `agents/*`).
    - *(Somente se Docker)*: copiar também `docker-compose.yml` e `.env.example` (criar `.env` local ignorado pelo Git).
 
 ### Passo 2 — Banco, `wp-config.php`, Instalação & Plugins
-1. Gerar `wp-config.php` (ignorado no Git) baseado em `templates/repo/wp-config-sample.php`, com 8 chaves/salts aleatórios (`random_bytes`), prefixo de tabela customizado (ex.: `{{PHP_PREFIX}}_`), `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true` *(se HTTPS)*, `WP_POST_REVISIONS = 10`, `WP_DEBUG = true`, `WP_DEBUG_LOG = true`, `WP_DEBUG_DISPLAY = false` (sem `ob_gzhandler` no PHP, pois a compressão Brotli/Gzip já vive no `.htaccess`):
+1. Gerar `wp-config.php` (ignorado no Git) baseado em `templates/repo/wp-config-sample.php`, com 8 chaves/salts aleatórios (`random_bytes`), prefixo de tabela customizado (ex.: `{{PHP_PREFIX}}_`), `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true` *(se HTTPS)*, `WP_POST_REVISIONS = 10`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true`, `WP_DEBUG = true`, `WP_DEBUG_LOG = true`, `WP_DEBUG_DISPLAY = false` (sem `ob_gzhandler` no PHP, pois a compressão Brotli/Gzip já vive no `.htaccess`):
    - **MAMP PRO:** checar o socket do MySQL (`php -i | grep mysqli.default_socket`) e definir `DB_HOST` como `localhost:/Applications/MAMP/tmp/mysql/mysql.sock` para funcionar tanto no Apache/PHP-FPM quanto no WP-CLI.
    - **Importante no MAMP:** invocar WP-CLI com o binário PHP exato do projeto (ex.: `/Applications/MAMP/bin/php/php8.3.37/bin/php /opt/homebrew/bin/wp ...`) para evitar conflito de versão mínima PHP em plugins (como Contact Form 7).
 2. Instalar WordPress, ativar idioma `pt_BR` e o tema customizado.
