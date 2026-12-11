@@ -92,7 +92,7 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
    - Raiz do tema: `style.css`, `functions.php`, `page.php`, `404.php`, `index.php`
    - `page-templates/template-privacidade.php` *(quando houver Política de Privacidade / LGPD)*
    - `inc/`: `setup.php`, `defaults.php`, `cache.php`, `seo.php`, `tracking.php`, `smtp.php`, `smtp-admin.php`, `assets.php`, `cf7-integration.php`, `admin-customization.php`, `post-types.php` *(ativar no `functions.php` apenas se houver CPTs)*
-   - `assets/css/`: `tokens.css`, `login.css`, `admin.css`
+   - `assets/css/`: `tokens.css`, `login.css`, `admin.css`, `admin-color-scheme.css`
    - `assets/fonts/`: `PlusJakartaSans-Latin.woff2`, `PlusJakartaSans-LatinExt.woff2` *(se mantiver Plus Jakarta Sans)*
 2. Criar `header.php`, `footer.php`, `front-page.php`, `template-parts/sections/*.php` (e `single.php`/`archive.php` quando houver blog/CPTs) convertendo o front-end do cliente com:
    - HTML semântico e acessível (WCAG AA: skip-link, landmarks, `h1` único → `h2` → `h3`, `aria-labelledby`, `aria-live`, sem `<details>` travados).
@@ -103,7 +103,7 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 - Adaptar a paleta, tipografia e escalas do cliente em `assets/css/tokens.css` mantendo `html { font-size: 100%; }` (`1rem = 16px` consistente entre front-end, `login.css`, `admin.css`, plugins e `@media` queries).
 - Construir `assets/css/main.css` consumindo exclusivamente `var(--...)` e **zero `px`**.
 - Usar `@supports` para `100svh` e `overflow-x: clip` (compatível com Biome, sem propriedades duplicadas).
-- Confirmar que `login.css` (gradiente flare suave na paleta do cliente, sem seletor de idiomas) e `admin.css` (metaboxes CMB2 + `.cmb-shift-rows` + animação segura em `.inside` sem alterar altura do `.postbox-header`) refletem os tokens da marca.
+- Confirmar que `login.css` (gradiente flare suave na paleta do cliente, sem seletor de idiomas), `admin.css` (metaboxes CMB2 + `.cmb-shift-rows` + animação segura em `.inside` sem alterar altura do `.postbox-header`) e `admin-color-scheme.css` (esquema de cor selecionável em *Usuários → Perfil*, com os 4 hexadecimais de prévia sincronizados em `inc/admin-customization.php`) refletem os tokens da marca.
 
 ### Passo 5 — JavaScript Moderno & Compatível (`esbuild`)
 - Colocar código-fonte em `wp-content/themes/{{THEME_SLUG}}/src/js/` (`ui.js`, e efeitos pesados/WebGL em módulo separado como `coin.js` ou `fx.js`).

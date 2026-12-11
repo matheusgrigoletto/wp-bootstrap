@@ -42,8 +42,8 @@ Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiad
   - `inc/smtp.php` e `inc/smtp-admin.php` (envio autenticado via PHPMailer nativo com suporte a SMTP tradicional e OAuth2/XOAUTH2 para Google Workspace e Microsoft 365 via constantes no `wp-config.php`, + tela de status e envio de teste em *Configurações → E-mail (SMTP)*);
   - `inc/cf7-integration.php` (`wpcf7_autop_or_not` = `false` + seletor CMB2);
   - `inc/post-types.php` (esqueleto opcional para CPTs e taxonomias);
-  - `inc/admin-customization.php` (tela de login com gradiente flare sem seletor de idiomas, rodapé apêbrands e `admin.css`);
-  - Mini Design System CSS `100% rem` / raiz `100%` (`tokens.css`, `login.css`, `admin.css`) + fontes locais `PlusJakartaSans-*.woff2`.
+  - `inc/admin-customization.php` (tela de login com gradiente flare sem seletor de idiomas, esquema de cor personalizado selecionável em *Usuários → Perfil*, rodapé apêbrands e `admin.css`);
+  - Mini Design System CSS `100% rem` / raiz `100%` (`tokens.css`, `login.css`, `admin.css`, `admin-color-scheme.css`) + fontes locais `PlusJakartaSans-*.woff2`.
 - **Scripts WP-CLI (`templates/scripts/`):**
   - `setup-wp-base.php` — aplica opções regionais, uploads sem ano/mês, permalinks `/%postname%/`, página inicial **Início** e template da **Política de Privacidade**;
   - `translate-cf7-ptbr.php` — traduz automaticamente todas as 21 mensagens dos formulários Contact Form 7 para `pt-BR`.

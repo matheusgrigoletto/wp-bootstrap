@@ -8,12 +8,12 @@ Site institucional de **{{CLIENT_NAME}}** (`{{PROD_DOMAIN}}`), desenvolvido pela
 
 - **CMS:** WordPress (`pt_BR`) — core versionado no repositório para facilitar clone e onboarding.
 - **Tema customizado:** `wp-content/themes/{{THEME_SLUG}}/`
-  - **Mini Design System CSS (`100% rem`, raiz `100%`):** `assets/css/tokens.css`, `main.css`, `login.css` e `admin.css`.
+  - **Mini Design System CSS (`100% rem`, raiz `100%`):** `assets/css/tokens.css`, `main.css`, `login.css`, `admin.css` e `admin-color-scheme.css`.
   - **JavaScript compatível:** fontes em `src/js/` compilados com **esbuild** (`target: es2019`, `IIFE`) em `assets/js/`.
   - **Cache sem plugins:** compressão Brotli/Gzip e headers imutáveis em `.htaccess` + cache de fragmentos via *transients* e `ETag`/`304` em `inc/cache.php` (desligável via `define( '{{CONST_PREFIX}}_ENABLE_CACHE', false );`).
   - **SEO, Favicons e Rastreamento:** `inc/seo.php` (favicons front/admin/login, Open Graph, Twitter Card, JSON-LD) e `inc/tracking.php` (*Configurações → Rastreamento* para GTM, GA4, Meta Pixel, LinkedIn, Clarity e verificação Google/Meta).
   - **E-mail transacional (SMTP & OAuth2):** `inc/smtp.php` + `inc/smtp-admin.php` (PHPMailer nativo via constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php`, suportando senha/App Password e OAuth2 `XOAUTH2`, com tela de diagnóstico e teste em *Configurações → E-mail (SMTP)*).
-  - **Admin personalizado:** Gutenberg desabilitado, fonte local `{{ADMIN_FONT}}`, metaboxes CMB2 estilizados, tela de login personalizada (sem seletor de idiomas) e rodapé assinado pela apêbrands.
+  - **Admin personalizado:** Gutenberg desabilitado, esquema de cor da marca selecionável em *Usuários → Perfil*, fonte local `{{ADMIN_FONT}}`, metaboxes CMB2 estilizados, tela de login personalizada (sem seletor de idiomas) e rodapé assinado pela apêbrands.
 - **Plugins essenciais:** `cmb2`, `contact-form-7`, `flamingo`, `duplicator` (todos com tradução `pt_BR`).
 - **Qualidade:** **Biome** (`biome.json`) para JS, CSS, JSON e HTML + `php -l` (PHP 8.3+).
 

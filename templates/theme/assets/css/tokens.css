@@ -1,7 +1,7 @@
 /* ==========================================================================
    {{CLIENT_NAME}} — Mini Design System (Tokens & Fontes · 100% rem)
    Raiz mantida em 100% (respeita o navegador; 1rem = 16px em todo o projeto).
-   Adapte a paleta da marca abaixo: login.css e admin.css herdam tudo daqui.
+   Adapte a paleta da marca abaixo: login.css, admin.css e admin-color-scheme.css herdam tudo daqui.
    ========================================================================== */
 
 /* Declare aqui os @font-face locais da marca do cliente (.woff2 / .ttf). */

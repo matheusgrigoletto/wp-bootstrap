@@ -1,0 +1,419 @@
+/* ==========================================================================
+   {{CLIENT_NAME}} — Esquema de Cor do Painel Administrativo (Usuários → Perfil)
+   Consome exclusivamente os tokens de tokens.css (100% rem, sem px).
+   ========================================================================== */
+
+:root {
+  --wp-admin-theme-color: var(--color-accent);
+  --wp-admin-theme-color-darker-10: var(--color-accent-dark);
+  --wp-admin-theme-color-darker-20: var(--color-brand-primary);
+  --wp-admin-border-width-focus: var(--border-medium);
+}
+
+/* --- Links globais do painel ---------------------------------------------- */
+a {
+  color: var(--color-accent-dark);
+}
+
+a:hover,
+a:active,
+a:focus {
+  color: var(--color-brand-dark);
+}
+
+#post-body .misc-pub-post-status::before,
+#post-body #visibility::before,
+.curtime #timestamp::before,
+#post-body .misc-pub-revisions::before,
+span.wp-media-buttons-icon::before {
+  color: var(--admin-text-muted);
+}
+
+.wp-core-ui .button-link {
+  color: var(--color-accent-dark);
+}
+
+.wp-core-ui .button-link:hover,
+.wp-core-ui .button-link:active,
+.wp-core-ui .button-link:focus {
+  color: var(--color-brand-dark);
+}
+
+/* --- Formulários, checkboxes, radios e foco ------------------------------- */
+input[type="checkbox"]:checked::before {
+  color: var(--color-accent-dark);
+}
+
+input[type="radio"]:checked::before {
+  background-color: var(--color-accent-dark);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-accent-dark);
+}
+
+.wp-core-ui input[type="reset"]:hover,
+.wp-core-ui input[type="reset"]:active {
+  color: var(--color-brand-dark);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="color"]:focus,
+input[type="date"]:focus,
+input[type="datetime"]:focus,
+input[type="datetime-local"]:focus,
+input[type="email"]:focus,
+input[type="month"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="time"]:focus,
+input[type="url"]:focus,
+input[type="week"]:focus,
+input[type="checkbox"]:focus,
+input[type="radio"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+/* --- Botões principais e secundários do wp-admin -------------------------- */
+.wp-core-ui .button-primary {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+}
+
+.wp-core-ui .button-primary:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+.wp-core-ui .button-primary:active {
+  color: var(--color-ink);
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
+.wp-core-ui .button-primary[disabled],
+.wp-core-ui .button-primary:disabled,
+.wp-core-ui .button-primary.button-primary-disabled,
+.wp-core-ui .button-primary.disabled {
+  color: var(--color-ink-muted);
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  text-shadow: none;
+}
+
+.wp-core-ui .button,
+.wp-core-ui .button-secondary {
+  color: var(--color-brand-dark);
+  border-color: var(--admin-border-strong);
+  background-color: var(--admin-surface-soft);
+}
+
+.wp-core-ui .button:hover,
+.wp-core-ui .button-secondary:hover,
+.wp-core-ui .button:focus,
+.wp-core-ui .button-secondary:focus {
+  color: var(--color-brand-dark);
+  border-color: var(--color-accent);
+  background-color: var(--admin-surface);
+}
+
+.wp-core-ui .button:focus,
+.wp-core-ui .button-secondary:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+.wp-core-ui .wp-ui-primary {
+  color: var(--color-ink);
+  background-color: var(--color-brand-dark);
+}
+
+.wp-core-ui .wp-ui-text-primary {
+  color: var(--color-brand-dark);
+}
+
+.wp-core-ui .wp-ui-highlight {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+}
+
+.wp-core-ui .wp-ui-text-highlight {
+  color: var(--color-accent-dark);
+}
+
+.wp-core-ui .wp-ui-notification {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent-light);
+}
+
+.wp-core-ui .wp-ui-text-notification {
+  color: var(--color-accent-dark);
+}
+
+.wp-core-ui .wp-ui-text-icon {
+  color: var(--color-ink-muted);
+}
+
+/* --- Menu lateral (#adminmenu) -------------------------------------------- */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background-color: var(--color-brand-dark);
+}
+
+#adminmenu a {
+  color: var(--color-ink);
+}
+
+#adminmenu div.wp-menu-image::before,
+#adminmenu div.wp-menu-image svg {
+  color: var(--color-ink-muted);
+  fill: currentColor;
+}
+
+#adminmenu a:hover,
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  color: var(--color-ink);
+  background-color: var(--color-brand-primary);
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image::before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image::before,
+#adminmenu li > a.menu-top:focus div.wp-menu-image::before,
+#adminmenu li.menu-top:hover div.wp-menu-image svg,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image svg,
+#adminmenu li > a.menu-top:focus div.wp-menu-image svg {
+  color: var(--color-accent-light);
+}
+
+#adminmenu .wp-submenu .wp-submenu-head {
+  color: var(--color-ink);
+}
+
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.current a.menu-top,
+.folded #adminmenu li.wp-has-current-submenu,
+.folded #adminmenu li.current.menu-top,
+#adminmenu .wp-menu-arrow,
+#adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head,
+#adminmenu .wp-menu-arrow div {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+}
+
+#adminmenu li.wp-has-current-submenu div.wp-menu-image::before,
+#adminmenu li.current a.menu-top div.wp-menu-image::before,
+#adminmenu li.wp-has-current-submenu div.wp-menu-image svg,
+#adminmenu li.current a.menu-top div.wp-menu-image svg {
+  color: var(--color-brand-dark);
+}
+
+#adminmenu .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu {
+  background-color: var(--color-brand-deep);
+}
+
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within::after {
+  border-right-color: var(--color-brand-deep);
+}
+
+#adminmenu .wp-submenu a,
+#adminmenu .wp-has-current-submenu .wp-submenu a,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu a,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a {
+  color: var(--color-ink-muted);
+}
+
+#adminmenu .wp-submenu a:focus,
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-has-current-submenu .wp-submenu a:focus,
+#adminmenu .wp-has-current-submenu .wp-submenu a:hover,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu a:focus,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu a:hover,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a:focus,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a:hover,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a:focus,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a:hover {
+  color: var(--color-accent-light);
+}
+
+#adminmenu .wp-submenu li.current a,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a {
+  color: var(--color-ink);
+}
+
+#adminmenu .wp-submenu li.current a:hover,
+#adminmenu .wp-submenu li.current a:focus,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a:hover,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a:focus,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a:hover,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a:focus {
+  color: var(--color-accent-light);
+}
+
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent-light);
+}
+
+#adminmenu li.current a .awaiting-mod,
+#adminmenu li a.wp-has-current-submenu .update-plugins,
+#adminmenu li:hover a .awaiting-mod,
+#adminmenu li.menu-top:hover > a .update-plugins {
+  color: var(--color-ink);
+  background-color: var(--color-brand-deep);
+}
+
+#collapse-button {
+  color: var(--color-ink-muted);
+}
+
+#collapse-button:hover,
+#collapse-button:focus {
+  color: var(--color-accent-light);
+}
+
+/* --- Barra superior (#wpadminbar) ----------------------------------------- */
+#wpadminbar {
+  color: var(--color-ink);
+  background-color: var(--color-brand-deep);
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon {
+  color: var(--color-ink);
+}
+
+#wpadminbar .ab-icon,
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before,
+#wpadminbar .ab-item::after {
+  color: var(--color-ink-muted);
+}
+
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojs .ab-top-menu > li.menupop:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.menupop.hover > .ab-item {
+  color: var(--color-accent-light);
+  background-color: var(--color-brand-primary);
+}
+
+#wpadminbar:not(.mobile) > #wp-toolbar li:hover span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar li.hover span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar a:focus span.ab-label {
+  color: var(--color-accent-light);
+}
+
+#wpadminbar:not(.mobile) li:hover .ab-icon::before,
+#wpadminbar:not(.mobile) li:hover .ab-item::before,
+#wpadminbar:not(.mobile) li:hover .ab-item::after,
+#wpadminbar:not(.mobile) li:hover #adminbarsearch::before {
+  color: var(--color-accent-light);
+}
+
+#wpadminbar .menupop .ab-sub-wrapper {
+  background-color: var(--color-brand-primary);
+}
+
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary .ab-submenu {
+  background-color: var(--color-brand-dark);
+}
+
+#wpadminbar .ab-submenu .ab-item,
+#wpadminbar .quicklinks .menupop ul li a,
+#wpadminbar .quicklinks .menupop.hover ul li a,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a {
+  color: var(--color-ink-muted);
+}
+
+#wpadminbar .quicklinks .menupop ul li a:hover,
+#wpadminbar .quicklinks .menupop ul li a:focus,
+#wpadminbar .quicklinks .menupop ul li a:hover strong,
+#wpadminbar .quicklinks .menupop ul li a:focus strong,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a,
+#wpadminbar .quicklinks .menupop.hover ul li a:hover,
+#wpadminbar .quicklinks .menupop.hover ul li a:focus,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:focus {
+  color: var(--color-accent-light);
+}
+
+/* --- Tabelas, abas, avisos e indicadores ativos --------------------------- */
+.wrap .add-new-h2:hover,
+.wrap .page-title-action:hover {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.view-switch a.current::before {
+  color: var(--color-brand-dark);
+}
+
+.view-switch a:hover::before {
+  color: var(--color-accent-dark);
+}
+
+.plugins .active th.check-column {
+  border-left-color: var(--color-accent);
+}
+
+.theme-browser .theme.active .theme-name,
+.theme-browser .theme.add-new-theme a:hover::after,
+.theme-browser .theme.add-new-theme a:focus::after {
+  background-color: var(--color-accent);
+  color: var(--color-brand-dark);
+}
+
+.theme-browser .theme.add-new-theme a:hover span::after,
+.theme-browser .theme.add-new-theme a:focus span::after {
+  color: var(--color-accent-dark);
+}
+
+.wp-filter .filter-links .current {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-brand-dark);
+}
+
+.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle a {
+  background-color: var(--color-brand-primary);
+}
+
+.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle .ab-icon::before {
+  color: var(--color-accent-light);
+}
+
+.nav-tab-active,
+.nav-tab-active:hover,
+.about-wrap .nav-tab-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-brand-dark);
+}

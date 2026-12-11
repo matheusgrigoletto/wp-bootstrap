@@ -46,7 +46,7 @@ Este documento define a arquitetura, convenções, boas práticas de WordPress e
 - **Admin e Login:**
   - Seletor de idiomas desabilitado no login (`login_display_language_dropdown`).
   - Logo da marca, gradiente flare suave e tokens em `assets/css/login.css`.
-  - Fonte local (`{{ADMIN_FONT}}`) e CMB2 estilizado em `assets/css/admin.css`.
+  - Fonte local (`{{ADMIN_FONT}}`), CMB2 estilizado em `assets/css/admin.css` e esquema de cor personalizado selecionável em *Usuários → Perfil* (`assets/css/admin-color-scheme.css`).
   - Rodapé do `wp-admin`: `Desenvolvido com &hearts; por <a href="https://apebrands.com.br/" target="_blank" rel="noopener noreferrer">apêbrands</a>`.
 
 ---
@@ -54,7 +54,7 @@ Este documento define a arquitetura, convenções, boas práticas de WordPress e
 ## 4. CSS — Mini Design System (100% `rem`, Zero `px`)
 
 - **Tokens obrigatórios:** Toda cor, tipografia, espaçamento, raio, borda, camada `z-index`, sombra e transição vive em `assets/css/tokens.css`.
-- **Unidades em `rem` (sem `px`, raiz em `100%`):** Não utilizar `px` em `tokens.css`, `main.css`, `login.css` ou `admin.css`. Manter `html { font-size: 100%; }` (`1rem = 16px` consistente entre front-end, login, admin, plugins e `@media` queries).
+- **Unidades em `rem` (sem `px`, raiz em `100%`):** Não utilizar `px` em `tokens.css`, `main.css`, `login.css`, `admin.css` ou `admin-color-scheme.css`. Manter `html { font-size: 100%; }` (`1rem = 16px` consistente entre front-end, login, admin, plugins e `@media` queries).
 - **Compatibilidade progressiva:** usar `@supports` para `100svh` e `overflow-x: clip`; espelhar `:has()` com classes JS; respeitar `@media (prefers-reduced-motion: reduce)`.
 
 ---
