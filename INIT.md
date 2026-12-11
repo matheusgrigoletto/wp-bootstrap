@@ -136,6 +136,6 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 - [ ] Conferir se as regras de Brotli/Gzip, `Expires`, `Cache-Control` e headers de segurança do `.htaccess` permaneceram intactas após o `installer.php` do Duplicator e rodar a limpeza automática (`installer.php` + `.zip`).
 - [ ] Configurar **SMTP autenticado** (ou SPF/DKIM/DMARC no domínio) para garantir entregabilidade do Contact Form 7.
 - [ ] Validar disparo real do formulário → recebimento por e-mail + registro no **Flamingo**.
-- [ ] Configurar IDs de **GTM / GA4 / Pixel** em *Aparência / Opções do Tema → Rastreamento* (se aplicável).
+- [ ] Configurar IDs de **GTM / GA4 / Meta Pixel / LinkedIn / Clarity** e verificação de domínio em *Configurações → Rastreamento* (se aplicável).
 - [ ] Validar prévia de compartilhamento (`og:image`, título, descrição) no **WhatsApp**, **LinkedIn Post Inspector** e **Meta Sharing Debugger**.
 - [ ] Confirmar SSL/HTTPS ativo, `robots.txt` liberado para indexação (*Configurações → Leitura* desmarcado) e headers de cache/compressão ativos.

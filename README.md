@@ -38,7 +38,7 @@ Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiad
   - `inc/defaults.php` (seed idempotente dos campos CMB2 no banco);
   - `inc/cache.php` (cache nativo em PHP via *transients* + `ETag`/`Last-Modified`/`304` + invalidação automática + toggle `ENABLE_CACHE`);
   - `inc/seo.php` (favicons front/admin/login, Open Graph, Twitter Card e Schema.org JSON-LD);
-  - `inc/tracking.php` (CMB2 Options Page para GTM, GA4 e Meta Pixel com sanitização estrita de IDs);
+  - `inc/tracking.php` (CMB2 Options Page em *Configurações → Rastreamento* para GTM, GA4, Meta Pixel, LinkedIn Insight Tag, Microsoft Clarity e verificação Google/Meta com sanitização estrita por regex);
   - `inc/cf7-integration.php` (`wpcf7_autop_or_not` = `false` + seletor CMB2);
   - `inc/post-types.php` (esqueleto opcional para CPTs e taxonomias);
   - `inc/admin-customization.php` (tela de login com gradiente flare sem seletor de idiomas, rodapé apêbrands e `admin.css`);
