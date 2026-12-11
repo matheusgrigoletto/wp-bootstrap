@@ -39,6 +39,7 @@ Copie a pasta `wp-bootstrap/` para dentro do projeto novo, execute o fluxo guiad
   - `inc/cache.php` (cache nativo em PHP via *transients* + `ETag`/`Last-Modified`/`304` + invalidação automática + toggle `ENABLE_CACHE`);
   - `inc/seo.php` (favicons front/admin/login, Open Graph, Twitter Card e Schema.org JSON-LD);
   - `inc/tracking.php` (CMB2 Options Page em *Configurações → Rastreamento* para GTM, GA4, Meta Pixel, LinkedIn Insight Tag, Microsoft Clarity e verificação Google/Meta com sanitização estrita por regex);
+  - `inc/smtp.php` e `inc/smtp-admin.php` (envio autenticado via PHPMailer nativo com suporte a SMTP tradicional e OAuth2/XOAUTH2 para Google Workspace e Microsoft 365 via constantes no `wp-config.php`, + tela de status e envio de teste em *Configurações → E-mail (SMTP)*);
   - `inc/cf7-integration.php` (`wpcf7_autop_or_not` = `false` + seletor CMB2);
   - `inc/post-types.php` (esqueleto opcional para CPTs e taxonomias);
   - `inc/admin-customization.php` (tela de login com gradiente flare sem seletor de idiomas, rodapé apêbrands e `admin.css`);

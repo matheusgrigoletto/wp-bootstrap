@@ -48,6 +48,43 @@ define( 'WP_POST_REVISIONS', 10 );
 // Opcional: desative o cache PHP nativo do tema caso o servidor já tenha cache de página (LiteSpeed/Cloudflare).
 // define( '{{CONST_PREFIX}}_ENABLE_CACHE', false );
 
+// ============================================================================
+// SMTP & OAuth2 (produção) — descomente o bloco do seu provedor de e-mail.
+// Credenciais vivem somente no wp-config.php (nunca no Git nem no banco).
+// Status e teste de envio: wp-admin → Configurações → E-mail (SMTP).
+// ============================================================================
+//
+// --- Opção 1: SMTP tradicional / Senha de App (Hostinger, Titan, Gmail App Password, Brevo, SES) ---
+// define( '{{CONST_PREFIX}}_SMTP_HOST', 'smtp.hostinger.com' ); // Hostinger: smtp.hostinger.com (465/ssl) | Gmail: smtp.gmail.com (587/tls)
+// define( '{{CONST_PREFIX}}_SMTP_PORT', 465 );
+// define( '{{CONST_PREFIX}}_SMTP_SECURE', 'ssl' );              // 'ssl' (465) ou 'tls' (587)
+// define( '{{CONST_PREFIX}}_SMTP_AUTH', true );
+// define( '{{CONST_PREFIX}}_SMTP_AUTH_TYPE', 'password' );
+// define( '{{CONST_PREFIX}}_SMTP_USER', '{{CONTACT_EMAIL}}' );
+// define( '{{CONST_PREFIX}}_SMTP_PASS', 'SENHA_OU_APP_PASSWORD_AQUI' );
+// define( '{{CONST_PREFIX}}_SMTP_FROM', '{{CONTACT_EMAIL}}' );
+// define( '{{CONST_PREFIX}}_SMTP_FROM_NAME', '{{CLIENT_NAME}}' );
+// define( '{{CONST_PREFIX}}_SMTP_FORCE_FROM', true );           // Alinha From/Sender sem alterar Reply-To do CF7
+//
+// --- Opção 2: OAuth2 (XOAUTH2) — Google Workspace ou Microsoft 365 ---
+// define( '{{CONST_PREFIX}}_SMTP_HOST', 'smtp.gmail.com' );     // Google: smtp.gmail.com | Microsoft 365: smtp.office365.com
+// define( '{{CONST_PREFIX}}_SMTP_PORT', 587 );
+// define( '{{CONST_PREFIX}}_SMTP_SECURE', 'tls' );
+// define( '{{CONST_PREFIX}}_SMTP_AUTH', true );
+// define( '{{CONST_PREFIX}}_SMTP_AUTH_TYPE', 'oauth2' );
+// define( '{{CONST_PREFIX}}_SMTP_USER', '{{CONTACT_EMAIL}}' );
+// define( '{{CONST_PREFIX}}_SMTP_FROM', '{{CONTACT_EMAIL}}' );
+// define( '{{CONST_PREFIX}}_SMTP_FROM_NAME', '{{CLIENT_NAME}}' );
+// define( '{{CONST_PREFIX}}_SMTP_FORCE_FROM', true );
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_PROVIDER', 'google' );   // 'google' | 'microsoft' | 'custom'
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_GRANT', 'refresh_token' ); // 'refresh_token' ou 'client_credentials' (M365 SMTP.SendAsApp)
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_TENANT', 'TENANT_ID_AZURE' ); // Apenas quando provider = 'microsoft'
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_CLIENT_ID', 'CLIENT_ID_AQUI' );
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_CLIENT_SECRET', 'CLIENT_SECRET_AQUI' );
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_REFRESH_TOKEN', 'REFRESH_TOKEN_AQUI' ); // Necessário no grant 'refresh_token'
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_TOKEN_URL', '' );        // Opcional: sobrescreve endpoint quando provider = 'custom'
+// define( '{{CONST_PREFIX}}_SMTP_OAUTH_SCOPE', '' );            // Opcional: padrão M365 client_credentials = https://outlook.office365.com/.default
+
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }

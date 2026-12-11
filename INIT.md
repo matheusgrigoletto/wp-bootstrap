@@ -91,7 +91,7 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 1. Copiar de `wp-bootstrap/templates/theme/` substituindo todos os placeholders:
    - Raiz do tema: `style.css`, `functions.php`, `page.php`, `404.php`, `index.php`
    - `page-templates/template-privacidade.php` *(quando houver Política de Privacidade / LGPD)*
-   - `inc/`: `setup.php`, `defaults.php`, `cache.php`, `seo.php`, `tracking.php`, `assets.php`, `cf7-integration.php`, `admin-customization.php`, `post-types.php` *(ativar no `functions.php` apenas se houver CPTs)*
+   - `inc/`: `setup.php`, `defaults.php`, `cache.php`, `seo.php`, `tracking.php`, `smtp.php`, `smtp-admin.php`, `assets.php`, `cf7-integration.php`, `admin-customization.php`, `post-types.php` *(ativar no `functions.php` apenas se houver CPTs)*
    - `assets/css/`: `tokens.css`, `login.css`, `admin.css`
    - `assets/fonts/`: `PlusJakartaSans-Latin.woff2`, `PlusJakartaSans-LatinExt.woff2` *(se mantiver Plus Jakarta Sans)*
 2. Criar `header.php`, `footer.php`, `front-page.php`, `template-parts/sections/*.php` (e `single.php`/`archive.php` quando houver blog/CPTs) convertendo o front-end do cliente com:
@@ -134,7 +134,7 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 - [ ] Preparar o pacote no **Duplicator** usando a skill `.agents/skills/wp-deploy-duplicator/SKILL.md` (ou `/wp-deploy` no Claude Code) para aplicar os filtros de exclusão de pastas, arquivos e extensões antes de gerar o `.zip`.
 - [ ] Em produção, definir `WP_DEBUG = false`, `WP_DEBUG_LOG = false`, `WP_DEBUG_DISPLAY = false`, manter `DISALLOW_FILE_EDIT = true` / `FORCE_SSL_ADMIN = true` e atualizar/remover `WP_HOME` e `WP_SITEURL` locais no `wp-config.php`.
 - [ ] Conferir se as regras de Brotli/Gzip, `Expires`, `Cache-Control` e headers de segurança do `.htaccess` permaneceram intactas após o `installer.php` do Duplicator e rodar a limpeza automática (`installer.php` + `.zip`).
-- [ ] Configurar **SMTP autenticado** (ou SPF/DKIM/DMARC no domínio) para garantir entregabilidade do Contact Form 7.
+- [ ] Configurar **SMTP autenticado ou OAuth2** via constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php` de produção (conforme `wp-config-sample.php`), validar em **Configurações → E-mail (SMTP)** e confirmar SPF/DKIM/DMARC no domínio para garantir entregabilidade do Contact Form 7.
 - [ ] Validar disparo real do formulário → recebimento por e-mail + registro no **Flamingo**.
 - [ ] Configurar IDs de **GTM / GA4 / Meta Pixel / LinkedIn / Clarity** e verificação de domínio em *Configurações → Rastreamento* (se aplicável).
 - [ ] Validar prévia de compartilhamento (`og:image`, título, descrição) no **WhatsApp**, **LinkedIn Post Inspector** e **Meta Sharing Debugger**.

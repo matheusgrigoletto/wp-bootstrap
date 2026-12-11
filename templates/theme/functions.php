@@ -16,6 +16,7 @@ require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/defaults.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/cache.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/seo.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/tracking.php';
+require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/smtp.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/assets.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/admin-customization.php';
 require_once {{CONST_PREFIX}}_THEME_DIR . '/inc/cf7-integration.php';

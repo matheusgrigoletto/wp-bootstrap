@@ -12,6 +12,7 @@ Site institucional de **{{CLIENT_NAME}}** (`{{PROD_DOMAIN}}`), desenvolvido pela
   - **JavaScript compatível:** fontes em `src/js/` compilados com **esbuild** (`target: es2019`, `IIFE`) em `assets/js/`.
   - **Cache sem plugins:** compressão Brotli/Gzip e headers imutáveis em `.htaccess` + cache de fragmentos via *transients* e `ETag`/`304` em `inc/cache.php` (desligável via `define( '{{CONST_PREFIX}}_ENABLE_CACHE', false );`).
   - **SEO, Favicons e Rastreamento:** `inc/seo.php` (favicons front/admin/login, Open Graph, Twitter Card, JSON-LD) e `inc/tracking.php` (*Configurações → Rastreamento* para GTM, GA4, Meta Pixel, LinkedIn, Clarity e verificação Google/Meta).
+  - **E-mail transacional (SMTP & OAuth2):** `inc/smtp.php` + `inc/smtp-admin.php` (PHPMailer nativo via constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php`, suportando senha/App Password e OAuth2 `XOAUTH2`, com tela de diagnóstico e teste em *Configurações → E-mail (SMTP)*).
   - **Admin personalizado:** Gutenberg desabilitado, fonte local `{{ADMIN_FONT}}`, metaboxes CMB2 estilizados, tela de login personalizada (sem seletor de idiomas) e rodapé assinado pela apêbrands.
 - **Plugins essenciais:** `cmb2`, `contact-form-7`, `flamingo`, `duplicator` (todos com tradução `pt_BR`).
 - **Qualidade:** **Biome** (`biome.json`) para JS, CSS, JSON e HTML + `php -l` (PHP 8.3+).
@@ -70,7 +71,7 @@ Antes de gerar o pacote no **Duplicator** para subir via FTP, execute `npm run g
 - [ ] Atualizar (ou remover) `WP_HOME` e `WP_SITEURL` locais para `https://{{PROD_DOMAIN}}`.
 - [ ] Conferir se as regras de **Brotli/Gzip, Expires, Cache-Control e headers de segurança** do `.htaccess` permaneceram ativas após o instalador do Duplicator.
 - [ ] Executar a limpeza automática do Duplicator (remover `installer.php` e o `.zip` do servidor).
-- [ ] Testar disparo real do **Contact Form 7 → Flamingo** (com SMTP autenticado em produção) e validar `og:image` no WhatsApp / LinkedIn.
+- [ ] Configurar constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php` de produção (modo `password` ou `oauth2`, conforme `wp-config-sample.php`), validar em **Configurações → E-mail (SMTP)** e testar disparo real do **Contact Form 7 → Flamingo**, além de validar `og:image` no WhatsApp / LinkedIn.
 
 ---
 
