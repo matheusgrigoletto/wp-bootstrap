@@ -663,7 +663,73 @@ body.wp-admin,
   border-top: var(--border-thin) solid var(--admin-border);
 }
 
+/* --- Destaque do esquema de cor da marca em Usuários → Perfil ------------- */
+.wp-admin #color-picker.scheme-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wp-admin #color-picker.scheme-list .color-option {
+  flex: 0 1 calc(25% - 0.375rem);
+  width: auto;
+  margin-bottom: 0;
+  border: var(--border-thin) solid transparent;
+  border-radius: 0.5rem;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin #color-picker.scheme-list label[for="admin_color_{{THEME_SLUG}}"] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin #color-picker.scheme-list label[for="admin_color_{{THEME_SLUG}}"]::after {
+  content: "Tema do site";
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.wp-admin #color-picker.scheme-list label[for="admin_color_{{THEME_SLUG}}"] + .color-palette {
+  margin-top: 0.375rem;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 var(--border-thin) var(--border-accent);
+}
+
+@supports selector(:has(*)) {
+  .wp-admin #color-picker.scheme-list .color-option:has(#admin_color_{{THEME_SLUG}}) {
+    order: -1;
+    background-color: var(--admin-surface-header);
+    border: var(--border-medium) solid var(--color-accent);
+    box-shadow: var(--admin-shadow);
+  }
+
+  .wp-admin #color-picker.scheme-list .color-option.selected:has(#admin_color_{{THEME_SLUG}}) {
+    background-color: var(--surface-notice-ok);
+    box-shadow: var(--shadow-focus);
+  }
+}
+
 @media (max-width: 53.125rem) {
+  .wp-admin #color-picker.scheme-list .color-option {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
   .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th,
   .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-td {
     width: 100%;

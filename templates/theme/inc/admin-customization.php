@@ -116,7 +116,7 @@ function {{PHP_PREFIX}}_set_default_admin_color( int $user_id ): void {
 add_action( 'user_register', '{{PHP_PREFIX}}_set_default_admin_color' );
 
 /**
- * Aplica o esquema da marca aos usuários ainda no esquema padrão ("fresh")
+ * Aplica o esquema da marca aos usuários ainda nos esquemas padrão do WP ("modern" no WP 7.2+ ou "fresh")
  * ao ativar o tema, sem impedir que cada usuário altere depois no perfil.
  */
 function {{PHP_PREFIX}}_apply_default_admin_color_on_switch(): void {
@@ -128,8 +128,8 @@ function {{PHP_PREFIX}}_apply_default_admin_color_on_switch(): void {
 				'relation' => 'OR',
 				array(
 					'key'     => 'admin_color',
-					'value'   => 'fresh',
-					'compare' => '=',
+					'value'   => array( 'modern', 'fresh' ),
+					'compare' => 'IN',
 				),
 				array(
 					'key'     => 'admin_color',
