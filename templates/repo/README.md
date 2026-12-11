@@ -52,6 +52,28 @@ npm run gate:perf      # Apenas gate de cache, .htaccess, assets e SEO
 
 ---
 
+## Deploy em Produção (Duplicator)
+
+Antes de gerar o pacote no **Duplicator** para subir via FTP, execute `npm run gates` e habilite **Archive → Files → Enable File Filters** excluindo os arquivos de desenvolvimento:
+
+- **Pastas (`Directories` — usar caminho absoluto local):**
+  - `.git`, `.agents`, `.claude`, `node_modules`, `scripts`
+  - `wp-content/themes/{{THEME_SLUG}}/src`, `wp-content/upgrade`
+  *(O Duplicator já exclui `wp-content/duplicator-backups` automaticamente.)*
+- **Arquivos (`Files` — usar caminho absoluto local):**
+  - `.DS_Store`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `biome.json`, `package.json`, `package-lock.json`, `wp-config-sample.php`, `wp-readme.html`, `wp-license.txt`, `wp-content/debug.log` *(além de `docker-compose.yml` / `.env*` se usar Docker)*
+- **Extensões (`File Extensions`):**
+  - `map;DS_Store;log;sql;zip` *(remove `assets/js/*.map` e arquivos temporários)*
+
+### Checklist de Go-Live (`installer.php` e pós-instalação)
+- [ ] Definir `WP_DEBUG = false` e `WP_DEBUG_LOG = false` no `wp-config.php` de produção.
+- [ ] Atualizar (ou remover) `WP_HOME` e `WP_SITEURL` locais para `https://{{PROD_DOMAIN}}`.
+- [ ] Conferir se as regras de **Brotli/Gzip, Expires, Cache-Control e headers de segurança** do `.htaccess` permaneceram ativas após o instalador do Duplicator.
+- [ ] Executar a limpeza automática do Duplicator (remover `installer.php` e o `.zip` do servidor).
+- [ ] Testar disparo real do **Contact Form 7 → Flamingo** (com SMTP autenticado em produção) e validar `og:image` no WhatsApp / LinkedIn.
+
+---
+
 ## Convenções de Git
 
 - **Nunca versionar:** `wp-config.php`, `.env`, `wp-content/uploads/`, backups do Duplicator, dumps `.sql`, `.zip`, `node_modules/` ou `.DS_Store`.

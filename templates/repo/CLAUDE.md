@@ -14,7 +14,7 @@ Siga integralmente as diretrizes, convenções e gates de qualidade definidos em
 
 ## Comandos, Subagentes e Guardrails (`.claude/`)
 
-- **Comandos slash:** `/wp-gate` (auditoria completa), `/wp-security`, `/wp-perf`, `/wp-arch`, `/wp-a11y`.
+- **Comandos slash:** `/wp-gate` (auditoria completa), `/wp-security`, `/wp-perf`, `/wp-arch`, `/wp-a11y`, `/wp-deploy` (Duplicator/Go-Live).
 - **Agentes revisores (`.claude/agents/`):** `wp-security-reviewer`, `wp-performance-reviewer`, `wp-architecture-reviewer`, `frontend-a11y-reviewer`.
 - **Guardrails (`.claude/settings.json`):** bloqueio automático em core/plugins, bundles `assets/js/` e segredos; confirmação obrigatória para `git commit` e `git push`.
 - **Fonte única das regras:** `.agents/skills/` e `scripts/gates/run-gates.mjs` (sem duplicação com Antigravity).

@@ -91,6 +91,7 @@ Este documento define a arquitetura, convenções, boas práticas de WordPress e
 - `wp-architecture-gate` — Boas práticas WP, modularidade, legibilidade e escalabilidade.
 - `frontend-a11y-gate` — WCAG 2.1/2.2 AA, Design System `100% rem` e JS compatível.
 - `wp-release-gate` — Orquestrador pré-entrega / Go-Live com parecer consolidado `PASS / WARN / BLOCK`.
+- `wp-deploy-duplicator` — Filtros de exclusão do Duplicator, revisão de `wp-config.php`/`.htaccess` e checklist de deploy/Go-Live.
 
 ### Guardrails Automáticos (`.agents/hooks.json` e `.claude/settings.json`)
 - Bloqueio automático de edições em `wp-admin/`, `wp-includes/`, `wp-content/plugins/` e bundles gerados em `assets/js/`.

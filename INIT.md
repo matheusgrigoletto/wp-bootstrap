@@ -131,8 +131,9 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 
 ## 4. Checklist de Go-Live (Migração para Produção)
 
-- [ ] Gerar pacote com **Duplicator** (ou deploy Git + migração de banco com search-and-replace de URLs).
+- [ ] Preparar o pacote no **Duplicator** usando a skill `.agents/skills/wp-deploy-duplicator/SKILL.md` (ou `/wp-deploy` no Claude Code) para aplicar os filtros de exclusão de pastas, arquivos e extensões antes de gerar o `.zip`.
 - [ ] Em produção, definir `WP_DEBUG = false`, `WP_DEBUG_LOG = false`, `WP_DEBUG_DISPLAY = false`, manter `DISALLOW_FILE_EDIT = true` / `FORCE_SSL_ADMIN = true` e atualizar/remover `WP_HOME` e `WP_SITEURL` locais no `wp-config.php`.
+- [ ] Conferir se as regras de Brotli/Gzip, `Expires`, `Cache-Control` e headers de segurança do `.htaccess` permaneceram intactas após o `installer.php` do Duplicator e rodar a limpeza automática (`installer.php` + `.zip`).
 - [ ] Configurar **SMTP autenticado** (ou SPF/DKIM/DMARC no domínio) para garantir entregabilidade do Contact Form 7.
 - [ ] Validar disparo real do formulário → recebimento por e-mail + registro no **Flamingo**.
 - [ ] Configurar IDs de **GTM / GA4 / Pixel** em *Aparência / Opções do Tema → Rastreamento* (se aplicável).
