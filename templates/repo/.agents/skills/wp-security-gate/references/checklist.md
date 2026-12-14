@@ -29,5 +29,5 @@
 
 ## 5. Servidor & `wp-config.php`
 - [ ] `.htaccess` emite `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` e `Referrer-Policy`.
-- [ ] `wp-config-sample.php` mantém `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true` e `WP_DEBUG_DISPLAY = false`.
-- [ ] `readme.html`, `license.txt` e `wp-config-sample.php` tratados em produção (`{{PHP_PREFIX}}_handle_wp_files`).
+- [ ] `wp-config.sample.php` mantém `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true` e `WP_DEBUG_DISPLAY = false`.
+- [ ] `readme.html`, `license.txt` e `wp-config-sample.php` (do core) tratados em produção (`{{PHP_PREFIX}}_handle_wp_files`).

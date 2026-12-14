@@ -332,7 +332,7 @@ function runSecurityGate() {
     );
   }
 
-  // 1.8 Hardening no wp-config-sample.php e .htaccess
+  // 1.8 Hardening no wp-config.sample.php e .htaccess
   const htaccessPath = path.join(ROOT, ".htaccess");
   if (fs.existsSync(htaccessPath)) {
     const ht = readText(htaccessPath);

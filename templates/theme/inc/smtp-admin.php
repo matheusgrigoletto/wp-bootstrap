@@ -332,7 +332,7 @@ function {{PHP_PREFIX}}_render_smtp_admin_page(): void {
 					</dd>
 				<?php else : ?>
 					<dt><?php esc_html_e( 'Como ativar', '{{THEME_SLUG}}' ); ?></dt>
-					<dd><?php esc_html_e( 'Defina {{CONST_PREFIX}}_SMTP_HOST e as credenciais no wp-config.php (consulte o bloco comentado em wp-config-sample.php).', '{{THEME_SLUG}}' ); ?></dd>
+					<dd><?php esc_html_e( 'Defina {{CONST_PREFIX}}_SMTP_HOST e as credenciais no wp-config.php (consulte o bloco comentado em wp-config.sample.php).', '{{THEME_SLUG}}' ); ?></dd>
 				<?php endif; ?>
 			</dl>
 		</div>

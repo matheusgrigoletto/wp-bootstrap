@@ -22,7 +22,7 @@ Site institucional de **{{CLIENT_NAME}}** (`{{PROD_DOMAIN}}`), desenvolvido pela
 ## Setup Local
 
 1. Clonar o repositório na pasta do ambiente local (`{{LOCAL_URL}}`).
-2. **MAMP PRO:** criar o banco `{{LOCAL_DB}}` (`utf8mb4_unicode_ci`) e criar `wp-config.php` a partir de `wp-config-sample.php` usando `DB_HOST = 'localhost:/Applications/MAMP/tmp/mysql/mysql.sock'`.
+2. **MAMP PRO:** criar o banco `{{LOCAL_DB}}` (`utf8mb4_unicode_ci`) e criar `wp-config.php` a partir de `wp-config.sample.php` usando `DB_HOST = 'localhost:/Applications/MAMP/tmp/mysql/mysql.sock'`.
    *(Se usar Docker: copiar `.env.example` para `.env` e subir `docker compose up -d`.)*
 3. Instalar dependências de build (se for editar JS):
    ```bash
@@ -62,7 +62,7 @@ Antes de gerar o pacote no **Duplicator** para subir via FTP, execute `npm run g
   - `wp-content/themes/{{THEME_SLUG}}/src`, `wp-content/upgrade`
   *(O Duplicator já exclui `wp-content/duplicator-backups` automaticamente.)*
 - **Arquivos (`Files` — usar caminho absoluto local):**
-  - `.DS_Store`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `biome.json`, `package.json`, `package-lock.json`, `wp-config-sample.php`, `wp-readme.html`, `wp-license.txt`, `wp-content/debug.log` *(além de `docker-compose.yml` / `.env*` se usar Docker)*
+  - `.DS_Store`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `biome.json`, `package.json`, `package-lock.json`, `wp-config.sample.php`, `wp-readme.html`, `wp-license.txt`, `wp-content/debug.log` *(além de `docker-compose.yml` / `.env*` se usar Docker)*
 - **Extensões (`File Extensions`):**
   - `map;DS_Store;log;sql;zip` *(remove `assets/js/*.map` e arquivos temporários)*
 
@@ -71,7 +71,7 @@ Antes de gerar o pacote no **Duplicator** para subir via FTP, execute `npm run g
 - [ ] Atualizar (ou remover) `WP_HOME` e `WP_SITEURL` locais para `https://{{PROD_DOMAIN}}`.
 - [ ] Conferir se as regras de **Brotli/Gzip, Expires, Cache-Control e headers de segurança** do `.htaccess` permaneceram ativas após o instalador do Duplicator.
 - [ ] Executar a limpeza automática do Duplicator (remover `installer.php` e o `.zip` do servidor).
-- [ ] Configurar constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php` de produção (modo `password` ou `oauth2`, conforme `wp-config-sample.php`), validar em **Configurações → E-mail (SMTP)** e testar disparo real do **Contact Form 7 → Flamingo**, além de validar `og:image` no WhatsApp / LinkedIn.
+- [ ] Configurar constantes `{{CONST_PREFIX}}_SMTP_*` no `wp-config.php` de produção (modo `password` ou `oauth2`, conforme `wp-config.sample.php`), validar em **Configurações → E-mail (SMTP)** e testar disparo real do **Contact Form 7 → Flamingo**, além de validar `og:image` no WhatsApp / LinkedIn.
 
 ---
 

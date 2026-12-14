@@ -24,7 +24,7 @@ Prepara o checklist e os filtros de exclusão exatos do **Duplicator** antes de 
    - Liste a raiz do projeto, `wp-content/`, `wp-content/themes/{{THEME_SLUG}}/` e `assets/js/` para garantir que nenhum arquivo/pasta de desenvolvimento passe despercebido.
    - Gere as listas prontas para copiar/colar no Duplicator (*Archive → Files → Enable File Filters*) usando os caminhos absolutos reais da máquina atual:
      - **Pastas (`Directories`):** `.git`, `.agents`, `.claude`, `node_modules`, `scripts`, `wp-content/themes/{{THEME_SLUG}}/src`, `wp-content/upgrade` *(o Duplicator já exclui `wp-content/duplicator-backups` automaticamente)*.
-     - **Arquivos (`Files`):** `.DS_Store`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `biome.json`, `package.json`, `package-lock.json`, `docker-compose.yml` *(se existir)*, `.env`, `.env.example`, `wp-config-sample.php` *(ou `wp-config.sample.php`)*, `wp-readme.html`, `wp-license.txt`, `wp-content/debug.log`.
+     - **Arquivos (`Files`):** `.DS_Store`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `biome.json`, `package.json`, `package-lock.json`, `docker-compose.yml` *(se existir)*, `.env`, `.env.example`, `wp-config.sample.php`, `wp-config-sample.php` *(se existir)*, `wp-readme.html`, `wp-license.txt`, `wp-content/debug.log`.
      - **Extensões (`File Extensions`):** `map;DS_Store;log;sql;zip` *(remove sourcemaps `assets/js/*.map`, `.DS_Store` aninhados, logs e dumps)*.
 
 3. **Auditar `wp-config.php` local para alertas do `installer.php`:**
