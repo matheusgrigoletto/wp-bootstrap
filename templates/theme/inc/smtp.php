@@ -318,8 +318,12 @@ function {{PHP_PREFIX}}_configure_phpmailer_smtp( $phpmailer ): void {
 			{{PHP_PREFIX}}_smtp_last_error( $e->getMessage() );
 		}
 	}
+
+	if ( function_exists( '{{PHP_PREFIX}}_smtp_attach_debug' ) ) {
+		{{PHP_PREFIX}}_smtp_attach_debug( $phpmailer );
+	}
 }
-add_action( 'phpmailer_init', '{{PHP_PREFIX}}_configure_phpmailer_smtp', 20 );
+add_action( 'phpmailer_init', '{{PHP_PREFIX}}_configure_phpmailer_smtp', 99999 );
 
 /**
  * Alinha o filtro wp_mail_from com o remetente SMTP autenticado quando force_from estiver ativo.

@@ -663,6 +663,51 @@ body.wp-admin,
   border-top: var(--border-thin) solid var(--admin-border);
 }
 
+.wp-admin .{{PHP_PREFIX}}-smtp-checkbox {
+  margin-top: 0.875rem;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-checkbox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84375rem;
+  color: var(--admin-text-muted);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: var(--border-thin) solid var(--admin-border);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log h3 {
+  margin: 0 0 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log pre {
+  margin: 0;
+  padding: 1rem;
+  max-height: 22rem;
+  overflow: auto;
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-brand-deep);
+  border-radius: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
 /* --- Destaque do esquema de cor da marca em Usuários → Perfil ------------- */
 .wp-admin #color-picker.scheme-list {
   display: flex;
