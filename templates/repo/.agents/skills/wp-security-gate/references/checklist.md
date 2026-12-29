@@ -28,6 +28,6 @@
 - [ ] Política de Privacidade / LGPD acessível quando há coleta de dados via formulário ou tracking.
 
 ## 5. Servidor & `wp-config.php`
-- [ ] `.htaccess` emite `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN` e `Referrer-Policy`.
+- [ ] `.htaccess` aplica `Options -Indexes`, bloqueia `xmlrpc.php`, dotfiles (exceto `.well-known/`) e arquivos/pastas de tooling (`scripts/`, `docs/`, `AGENTS.md`, `package.json`, `biome.json`, etc.), e emite `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` e `Permissions-Policy`.
 - [ ] `wp-config.sample.php` mantém `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true` e `WP_DEBUG_DISPLAY = false`.
 - [ ] `readme.html`, `license.txt` e `wp-config-sample.php` (do core) tratados em produção (`{{PHP_PREFIX}}_handle_wp_files`).

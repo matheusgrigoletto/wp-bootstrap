@@ -18,7 +18,7 @@ function {{PHP_PREFIX}}_get_front_page_defaults(): array {
 		'_{{PHP_PREFIX}}_meta_description' => 'Descrição institucional de {{CLIENT_NAME}}.',
 		'_{{PHP_PREFIX}}_og_title'         => '{{CLIENT_NAME}}',
 		'_{{PHP_PREFIX}}_og_description'   => 'Descrição institucional de {{CLIENT_NAME}}.',
-		'_{{PHP_PREFIX}}_og_image'         => {{CONST_PREFIX}}_THEME_URI . '/assets/brand/og-image.jpg',
+		'_{{PHP_PREFIX}}_og_image'         => set_url_scheme( {{CONST_PREFIX}}_THEME_URI . '/assets/brand/og-image.jpg' ),
 		'_{{PHP_PREFIX}}_og_image_alt'     => '{{CLIENT_NAME}}',
 
 		// Adicione aqui os campos padrão de cada seção da Landing Page.

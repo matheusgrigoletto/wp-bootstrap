@@ -1,7 +1,7 @@
 <?php
 /**
  * Customização do wp-admin (esquema de cor selecionável da marca, fonte local,
- * CMB2 estilizado e rodapé apêbrands) e da tela de login (/wp-login.php sem
+ * CMB2 estilizado e rodapé {{AGENCY_NAME}}) e da tela de login (/wp-login.php sem
  * seletor de idiomas e com gradiente flare).
  *
  * @package {{THEME_NAME}}
@@ -146,15 +146,15 @@ function {{PHP_PREFIX}}_apply_default_admin_color_on_switch(): void {
 add_action( 'after_switch_theme', '{{PHP_PREFIX}}_apply_default_admin_color_on_switch' );
 
 /**
- * Rodapé padrão apêbrands no wp-admin.
+ * Rodapé padrão {{AGENCY_NAME}} no wp-admin.
  *
  * @return string
  */
 function {{PHP_PREFIX}}_admin_footer_text(): string {
 	return sprintf(
-		/* translators: %s: link para a apêbrands */
+		/* translators: %s: link para a agência responsável */
 		__( 'Desenvolvido com &hearts; por %s', '{{THEME_SLUG}}' ),
-		'<a href="https://apebrands.com.br/" target="_blank" rel="noopener noreferrer">apêbrands</a>'
+		'<a href="{{AGENCY_URL}}" target="_blank" rel="noopener noreferrer">{{AGENCY_NAME}}</a>'
 	);
 }
 add_filter( 'admin_footer_text', '{{PHP_PREFIX}}_admin_footer_text' );

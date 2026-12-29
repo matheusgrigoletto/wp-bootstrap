@@ -58,6 +58,201 @@ body.wp-admin,
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* --- Página de status e teste SMTP (Configurações → E-mail SMTP) ---------- */
+.wp-admin .{{PHP_PREFIX}}-smtp-page {
+  max-width: 56rem;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-page > h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-card {
+  margin: 0 0 1.25rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--admin-surface);
+  border: var(--border-thin) solid var(--admin-border);
+  border-left: 0.25rem solid var(--color-accent);
+  border-radius: 0.75rem;
+  box-shadow: var(--admin-shadow);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--admin-text-muted);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-grid {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  margin: 0;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-grid dt,
+.wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
+  margin: 0;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-top: var(--border-thin) solid var(--admin-border);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-grid dt {
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
+  color: var(--admin-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: var(--border-thin) solid var(--admin-border-strong);
+  background-color: var(--admin-surface-soft);
+  color: var(--admin-text-muted);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-badge.is-active {
+  background-color: var(--surface-notice-ok);
+  border-color: var(--border-accent);
+  color: var(--color-brand-dark);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-field {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-field input[type="email"] {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 2.5rem;
+  padding: 0.5625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--admin-text);
+  background-color: var(--admin-surface-soft);
+  border: var(--border-thin) solid var(--admin-border-strong);
+  border-radius: 0.5rem;
+  box-shadow: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-field input[type="email"]:focus {
+  background-color: var(--admin-surface);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-page .submit {
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary {
+  font-weight: 500;
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  text-shadow: none;
+  box-shadow: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary:hover,
+.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary:focus {
+  color: var(--color-brand-dark);
+  background-color: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+  box-shadow: var(--shadow-focus);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-secondary-action {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: var(--border-thin) solid var(--admin-border);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-checkbox {
+  margin-top: 0.875rem;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-checkbox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84375rem;
+  color: var(--admin-text-muted);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: var(--border-thin) solid var(--admin-border);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log h3 {
+  margin: 0 0 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log pre {
+  margin: 0;
+  padding: 1rem;
+  max-height: 22rem;
+  overflow: auto;
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-brand-deep);
+  border-radius: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wp-admin .{{PHP_PREFIX}}-smtp-log code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
 /* --- Metaboxes CMB2 (visual moderno alinhado à marca) --------------------- */
 .wp-admin [id^="{{PHP_PREFIX}}_mb_"].postbox {
   margin-bottom: 1.25rem;
@@ -143,6 +338,7 @@ body.wp-admin,
 }
 
 .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb2-metabox-description {
+  display: block;
   margin-top: 0.4375rem;
   font-size: 0.78125rem;
   font-style: normal;
@@ -361,13 +557,13 @@ body.wp-admin,
   border-radius: 0.375rem;
 }
 
-/* --- Página de Opções CMB2 (Configurações → Rastreamento) ----------------- */
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options {
+/* --- Páginas de Opções CMB2 (Configurações → Rastreamento, etc.) ---------- */
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] {
   max-width: 58rem;
   margin-top: 1.25rem;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options > h2 {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] > h2 {
   margin: 0 0 1.25rem;
   padding: 0;
   font-size: 1.5rem;
@@ -376,7 +572,7 @@ body.wp-admin,
   color: var(--color-brand-dark);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-form {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-form {
   padding: 0.75rem 1.75rem 1.75rem;
   background-color: var(--admin-surface);
   border: var(--border-thin) solid var(--admin-border);
@@ -385,7 +581,7 @@ body.wp-admin,
   box-shadow: var(--admin-shadow);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb2-wrap .cmb-row {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb2-wrap .cmb-row {
   display: grid;
   grid-template-columns: 16.5rem minmax(0, 1fr);
   column-gap: 1.75rem;
@@ -398,21 +594,21 @@ body.wp-admin,
   box-shadow: none;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb2-wrap .cmb-row::after {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb2-wrap .cmb-row::after {
   display: none;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb2-wrap .cmb-row:last-child {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb2-wrap .cmb-row:last-child {
   border-bottom: 0;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-th {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-th {
   float: none;
   width: auto;
   padding: 0.5rem 0 0;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-th label {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-th label {
   display: block;
   padding: 0;
   font-size: 0.875rem;
@@ -421,13 +617,13 @@ body.wp-admin,
   color: var(--admin-text);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-td {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-td {
   float: none;
   width: auto;
   padding: 0;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb2-metabox-description {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb2-metabox-description {
   display: block;
   margin: 0.4375rem 0 0;
   font-size: 0.8125rem;
@@ -436,8 +632,12 @@ body.wp-admin,
   color: var(--admin-text-muted);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options input[type="text"],
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options input.cmb2-text-medium {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="text"],
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="email"],
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="url"],
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input.cmb2-text-medium,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input.cmb2-text-small,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] select {
   display: block;
   width: 100%;
   max-width: 32rem;
@@ -456,43 +656,51 @@ body.wp-admin,
     box-shadow var(--dur-fast) var(--ease-standard);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options input[type="text"]:focus,
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options input.cmb2-text-medium:focus {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input.cmb2-text-small {
+  max-width: 14rem;
+}
+
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="text"]:focus,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="email"]:focus,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="url"]:focus,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input.cmb2-text-medium:focus,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input.cmb2-text-small:focus,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] select:focus {
   background-color: var(--admin-surface);
   border-color: var(--color-accent);
   box-shadow: var(--shadow-focus);
   outline: none;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-type-checkbox .cmb-th {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-type-checkbox .cmb-th {
   padding-top: 0.125rem;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-type-checkbox .cmb-td {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-type-checkbox .cmb-td {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
   padding-top: 0.125rem;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options input[type="checkbox"] {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] input[type="checkbox"] {
   margin: 0.125rem 0 0;
   accent-color: var(--color-accent);
 }
 
 .wp-admin
-  .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options
+  .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"]
   .cmb-type-checkbox
   .cmb2-metabox-description {
   margin: 0;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .submit {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .submit {
   margin: 1.5rem 0 0;
   padding: 0;
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .button-primary {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .button-primary {
   font-weight: 500;
   color: var(--color-brand-dark);
   background-color: var(--color-accent);
@@ -505,207 +713,12 @@ body.wp-admin,
     box-shadow var(--dur-fast) var(--ease-standard);
 }
 
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .button-primary:hover,
-.wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .button-primary:focus {
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .button-primary:hover,
+.wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .button-primary:focus {
   color: var(--color-brand-dark);
   background-color: var(--color-accent-light);
   border-color: var(--color-accent-light);
   box-shadow: var(--shadow-focus);
-}
-
-/* --- Página de status e teste SMTP (Configurações → E-mail SMTP) ---------- */
-.wp-admin .{{PHP_PREFIX}}-smtp-page {
-  max-width: 56rem;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-page > h1 {
-  margin-bottom: 1.25rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--color-brand-dark);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-card {
-  margin: 0 0 1.25rem;
-  padding: 1.5rem 1.75rem;
-  background-color: var(--admin-surface);
-  border: var(--border-thin) solid var(--admin-border);
-  border-left: 0.25rem solid var(--color-accent);
-  border-radius: 0.75rem;
-  box-shadow: var(--admin-shadow);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-card h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-brand-dark);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.84375rem;
-  line-height: 1.5;
-  color: var(--admin-text-muted);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-grid {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  margin: 0;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-grid dt,
-.wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
-  margin: 0;
-  padding: 0.75rem 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  border-top: var(--border-thin) solid var(--admin-border);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-grid dt {
-  font-weight: 600;
-  color: var(--admin-text);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
-  color: var(--admin-text-muted);
-  overflow-wrap: anywhere;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.78125rem;
-  font-weight: 600;
-  border-radius: var(--radius-pill);
-  border: var(--border-thin) solid var(--admin-border-strong);
-  background-color: var(--admin-surface-soft);
-  color: var(--admin-text-muted);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-badge.is-active {
-  background-color: var(--surface-notice-ok);
-  border-color: var(--border-accent);
-  color: var(--color-brand-dark);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-field {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  align-items: center;
-  margin-top: 1rem;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-field label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--admin-text);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-field input[type="email"] {
-  width: 100%;
-  max-width: 28rem;
-  min-height: 2.5rem;
-  padding: 0.5625rem 0.875rem;
-  font-size: 0.875rem;
-  color: var(--admin-text);
-  background-color: var(--admin-surface-soft);
-  border: var(--border-thin) solid var(--admin-border-strong);
-  border-radius: 0.5rem;
-  box-shadow: none;
-  transition:
-    border-color var(--dur-fast) var(--ease-standard),
-    background-color var(--dur-fast) var(--ease-standard),
-    box-shadow var(--dur-fast) var(--ease-standard);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-field input[type="email"]:focus {
-  background-color: var(--admin-surface);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-focus);
-  outline: none;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-page .submit {
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary {
-  font-weight: 500;
-  color: var(--color-brand-dark);
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  text-shadow: none;
-  box-shadow: none;
-  transition:
-    background-color var(--dur-fast) var(--ease-standard),
-    border-color var(--dur-fast) var(--ease-standard),
-    box-shadow var(--dur-fast) var(--ease-standard);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary:hover,
-.wp-admin .{{PHP_PREFIX}}-smtp-page .button-primary:focus {
-  color: var(--color-brand-dark);
-  background-color: var(--color-accent-light);
-  border-color: var(--color-accent-light);
-  box-shadow: var(--shadow-focus);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-secondary-action {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: var(--border-thin) solid var(--admin-border);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-checkbox {
-  margin-top: 0.875rem;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-checkbox label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.84375rem;
-  color: var(--admin-text-muted);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-log {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: var(--border-thin) solid var(--admin-border);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-log h3 {
-  margin: 0 0 0.625rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-brand-dark);
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-log pre {
-  margin: 0;
-  padding: 1rem;
-  max-height: 22rem;
-  overflow: auto;
-  font-size: 0.78125rem;
-  line-height: 1.55;
-  color: var(--color-ink);
-  background-color: var(--color-brand-deep);
-  border-radius: 0.5rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.wp-admin .{{PHP_PREFIX}}-smtp-log code {
-  background: transparent;
-  padding: 0;
-  color: inherit;
 }
 
 /* --- Destaque do esquema de cor da marca em Usuários → Perfil ------------- */
@@ -775,6 +788,17 @@ body.wp-admin,
     flex: 1 1 calc(50% - 0.25rem);
   }
 
+  .wp-admin .{{PHP_PREFIX}}-smtp-grid,
+  .wp-admin .{{PHP_PREFIX}}-smtp-field {
+    grid-template-columns: 1fr;
+    row-gap: 0.375rem;
+  }
+
+  .wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
+    border-top: 0;
+    padding-top: 0;
+  }
+
   .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-th,
   .wp-admin [id^="{{PHP_PREFIX}}_mb_"] .cmb-td {
     width: 100%;
@@ -786,23 +810,12 @@ body.wp-admin,
     padding-bottom: 0.5rem;
   }
 
-  .wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb2-wrap .cmb-row {
+  .wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb2-wrap .cmb-row {
     grid-template-columns: 1fr;
     row-gap: 0.5rem;
   }
 
-  .wp-admin .cmb2-options-page.option-{{PHP_PREFIX}}_tracking_options .cmb-th {
-    padding-top: 0;
-  }
-
-  .wp-admin .{{PHP_PREFIX}}-smtp-grid,
-  .wp-admin .{{PHP_PREFIX}}-smtp-field {
-    grid-template-columns: 1fr;
-    row-gap: 0.375rem;
-  }
-
-  .wp-admin .{{PHP_PREFIX}}-smtp-grid dd {
-    border-top: 0;
+  .wp-admin .cmb2-options-page[class*="option-{{PHP_PREFIX}}_"] .cmb-th {
     padding-top: 0;
   }
 }

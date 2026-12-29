@@ -9,7 +9,7 @@ description: >-
 
 # Gate de Arquitetura, Boas Práticas WP, Legibilidade & Escalabilidade (`{{THEME_SLUG}}`)
 
-Valida que o código PHP e a estrutura do tema sigam o padrão WordPress/apêbrands com alta legibilidade e facilidade de manutenção.
+Valida que o código PHP e a estrutura do tema sigam o padrão WordPress/{{AGENCY_NAME}} com alta legibilidade e facilidade de manutenção.
 
 ## Procedimento
 

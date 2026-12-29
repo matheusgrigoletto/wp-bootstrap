@@ -1,7 +1,7 @@
 <?php
 /**
  * Script idempotente (executar via `wp eval-file`) para aplicar configurações
- * padrão apêbrands em novas instalações WordPress:
+ * padrão {{AGENCY_NAME}} em novas instalações WordPress:
  * - Fuso America/Sao_Paulo, formato d/m/Y H:i
  * - Uploads sem organização por ano/mês
  * - Permalinks /%postname%/

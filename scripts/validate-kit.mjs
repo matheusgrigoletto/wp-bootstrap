@@ -3,7 +3,7 @@
  * Validador automatizado do próprio repositório wp-bootstrap.
  *
  * Verifica:
- * 1. Consistência de todos os {{PLACEHOLDERS}} em templates/ (somente os 11 oficiais).
+ * 1. Consistência de todos os {{PLACEHOLDERS}} em templates/ (somente os 13 oficiais).
  * 2. Sintaxe JSON de todos os arquivos .json e biome.json.tmpl (após substituição dummy).
  * 3. Sintaxe JS (node --check) de todos os .mjs em scripts/ e templates/repo/scripts/.
  * 4. Sintaxe PHP (php -l) de todos os .php em templates/ (após substituição dummy).
@@ -33,6 +33,8 @@ const DUMMY_VALUES = {
   CONTACT_EMAIL: "contato@serathena.com.br",
   THEME_COLOR: "#23231A",
   ADMIN_FONT: "Plus Jakarta Sans",
+  AGENCY_NAME: "apêbrands",
+  AGENCY_URL: "https://apebrands.com.br/",
 };
 
 const ALLOWED_PLACEHOLDERS = new Set(Object.keys(DUMMY_VALUES));
@@ -128,7 +130,7 @@ if (unknownPlaceholders.length > 0) {
 } else {
   pass(
     "placeholders",
-    `Todos os placeholders em ${textTemplates.length} arquivos pertencem aos 11 oficiais.`,
+    `Todos os placeholders em ${textTemplates.length} arquivos pertencem aos ${ALLOWED_PLACEHOLDERS.size} oficiais.`,
   );
 }
 
@@ -219,7 +221,46 @@ try {
     pass("php-lint", "PHP indisponível neste ambiente — checagem ignorada.");
   }
 
-  // 6a. Smoke test run-gates.mjs --json
+  // 6a. Smoke test run-gates.mjs --json (detecta fe-css-bundle-missing sem build e aprova após build)
+  const preBuildGateRes = spawnSync(process.execPath, ["scripts/gates/run-gates.mjs", "frontend", "--json"], {
+    cwd: tmpRoot,
+    encoding: "utf8",
+  });
+  let preBuildReport = null;
+  try {
+    preBuildReport = JSON.parse(preBuildGateRes.stdout || "{}");
+  } catch {
+    preBuildReport = null;
+  }
+  const detectedMissingCss = (preBuildReport?.findings || []).some(
+    (f) => f.id === "fe-css-bundle-missing" && f.status === "BLOCK",
+  );
+  if (!detectedMissingCss) {
+    fail(
+      "smoke-gates-css-sync",
+      "run-gates.mjs não bloqueou quando src/css/ não tinha assets/css/ compilado",
+      [preBuildGateRes.stdout, preBuildGateRes.stderr],
+    );
+  } else {
+    pass(
+      "smoke-gates-css-sync",
+      "Gate fe-css-bundle-missing bloqueou corretamente antes do build CSS.",
+    );
+  }
+
+  // Simula build CSS (src/css/*.css → assets/css/) para validar o estado pronto de entrega
+  const renderedSrcCssDir = path.join(renderedThemeDir, "src", "css");
+  const renderedBuiltCssDir = path.join(renderedThemeDir, "assets", "css");
+  fs.mkdirSync(renderedBuiltCssDir, { recursive: true });
+  for (const cssFile of fs.readdirSync(renderedSrcCssDir)) {
+    if (cssFile.endsWith(".css")) {
+      fs.copyFileSync(
+        path.join(renderedSrcCssDir, cssFile),
+        path.join(renderedBuiltCssDir, cssFile),
+      );
+    }
+  }
+
   const gateRes = spawnSync(process.execPath, ["scripts/gates/run-gates.mjs", "--json"], {
     cwd: tmpRoot,
     encoding: "utf8",
@@ -238,7 +279,7 @@ try {
   } else if (gateReport.summary.block > 0) {
     const blocks = (gateReport.findings || [])
       .filter((f) => f.status === "BLOCK")
-      .map((f) => `${f.domain}/${f.id}: ${f.message}`);
+      .map((f) => `${f.domain}/${f.id}: ${f.message}${f.details?.length ? ` (${f.details.slice(0, 5).join(" | ")})` : ""}`);
     fail(
       "smoke-gates",
       `Templates limpos geraram ${gateReport.summary.block} BLOCK(s) em run-gates.mjs`,
@@ -294,6 +335,32 @@ try {
       expect: (out) => out.decision === "allow",
     },
     {
+      name: "antigravity deny css bundle edit",
+      agent: "antigravity",
+      input: {
+        hookEventName: "PreToolUse",
+        cwd: tmpRoot,
+        toolCall: {
+          name: "edit_file",
+          args: { Path: path.join(renderedThemeDir, "assets", "css", "admin.css") },
+        },
+      },
+      expect: (out) => out.decision === "deny",
+    },
+    {
+      name: "antigravity allow src/css edit",
+      agent: "antigravity",
+      input: {
+        hookEventName: "PreToolUse",
+        cwd: tmpRoot,
+        toolCall: {
+          name: "edit_file",
+          args: { Path: path.join(renderedThemeDir, "src", "css", "admin.css") },
+        },
+      },
+      expect: (out) => out.decision === "allow",
+    },
+    {
       name: "antigravity force_ask git commit",
       agent: "antigravity",
       input: {
@@ -321,6 +388,17 @@ try {
         cwd: tmpRoot,
         tool_name: "Edit",
         tool_input: { file_path: path.join(tmpRoot, "wp-content", "plugins", "cmb2", "init.php") },
+      },
+      expect: (out) => out?.hookSpecificOutput?.permissionDecision === "deny",
+    },
+    {
+      name: "claude deny css bundle edit",
+      agent: "claude",
+      input: {
+        hook_event_name: "PreToolUse",
+        cwd: tmpRoot,
+        tool_name: "Edit",
+        tool_input: { file_path: path.join(renderedThemeDir, "assets", "css", "tokens.css") },
       },
       expect: (out) => out?.hookSpecificOutput?.permissionDecision === "deny",
     },

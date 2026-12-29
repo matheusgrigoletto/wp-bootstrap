@@ -277,6 +277,89 @@ function {{PHP_PREFIX}}_smtp_create_oauth_provider( array $cfg ) {
 }
 
 /**
+ * Converte corpo HTML de e-mail em texto puro legível para AltBody (multipart/alternative).
+ *
+ * Preserva URLs de links e quebras de linha estruturais, removendo blocos <head>,
+ * <style>, <script> e elementos ocultos de preheader.
+ *
+ * @param string $html Conteúdo HTML do e-mail.
+ * @return string
+ */
+function {{PHP_PREFIX}}_smtp_html_to_plain_text( string $html ): string {
+	$text = preg_replace( '#<(head|style|script)\b[^>]*>.*?</\1>#is', '', $html );
+	$text = is_string( $text ) ? $text : $html;
+
+	// Remove comentários HTML e preheaders ocultos inline.
+	$text = preg_replace( '/<!--.*?-->/s', '', $text );
+	$text = is_string( $text ) ? $text : '';
+
+	// Converte links <a href="...">texto</a> preservando a URL quando útil.
+	$text = preg_replace_callback(
+		'#<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>#is',
+		static function ( array $matches ): string {
+			$url   = html_entity_decode( trim( $matches[1] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$label = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $matches[2] ) ) ?? '' );
+
+			if ( '' === $url || str_starts_with( strtolower( $url ), 'javascript:' ) ) {
+				return $label;
+			}
+
+			if ( '' === $label || 0 === strcasecmp( $label, $url ) ) {
+				return $url;
+			}
+
+			$clean_url = preg_replace( '/^(?:mailto:|tel:)/i', '', $url );
+			if ( is_string( $clean_url ) && 0 === strcasecmp( $label, $clean_url ) ) {
+				return $label;
+			}
+
+			return $label . ' (' . $url . ')';
+		},
+		$text
+	);
+	$text = is_string( $text ) ? $text : '';
+
+	// Preserva quebras de linha e estrutura de listas/tabelas.
+	$text = preg_replace( '#<br\s*/?>#i', "\n", $text );
+	$text = preg_replace( '#<li\b[^>]*>#i', "\n- ", (string) $text );
+	$text = preg_replace( '#</(?:p|div|tr|li|h[1-6]|table|blockquote)>#i', "\n", (string) $text );
+	$text = preg_replace( '#<hr\b[^>]*>#i', "\n---\n", (string) $text );
+	$text = preg_replace( '#</(?:td|th)>#i', ' ', (string) $text );
+
+	$text = wp_strip_all_tags( (string) $text );
+	$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+	$text = preg_replace( '/[ \t]+/', ' ', $text );
+	$text = preg_replace( '/ *\n */', "\n", (string) $text );
+	$text = preg_replace( '/\n{3,}/', "\n\n", (string) $text );
+
+	return trim( (string) $text );
+}
+
+/**
+ * Melhora a entregabilidade dos e-mails enviados via PHPMailer:
+ * - Omite o cabeçalho X-Mailer: PHPMailer (reduz pontuação em filtros anti-spam);
+ * - Gera automaticamente AltBody em texto puro para mensagens HTML (multipart/alternative).
+ *
+ * @param \PHPMailer\PHPMailer\PHPMailer $phpmailer Instância do PHPMailer.
+ */
+function {{PHP_PREFIX}}_smtp_improve_deliverability( $phpmailer ): void {
+	$phpmailer->XMailer = ' ';
+
+	if (
+		'text/html' === strtolower( trim( (string) $phpmailer->ContentType ) ) &&
+		'' === trim( (string) $phpmailer->AltBody ) &&
+		'' !== trim( (string) $phpmailer->Body )
+	) {
+		$plain = {{PHP_PREFIX}}_smtp_html_to_plain_text( (string) $phpmailer->Body );
+		if ( '' !== $plain ) {
+			$phpmailer->AltBody = $plain;
+		}
+	}
+}
+add_action( 'phpmailer_init', '{{PHP_PREFIX}}_smtp_improve_deliverability', 99998 );
+
+/**
  * Configura o PHPMailer do WordPress para envio via SMTP autenticado (senha ou OAuth2).
  *
  * @param \PHPMailer\PHPMailer\PHPMailer $phpmailer Instância do PHPMailer.

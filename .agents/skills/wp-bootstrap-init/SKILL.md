@@ -12,11 +12,11 @@ description: >-
 ## 1. Inicializar um novo projeto WordPress
 1. Leia integralmente [`INIT.md`](../../../INIT.md).
 2. Execute a **Fase 0** (diagnóstico da pasta destino + perguntas obrigatórias sobre ambiente, URL, banco, escopo e fonte do admin) e aguarde aprovação do plano antes de alterar arquivos.
-3. Siga o Runbook na ordem exata (Passos 1 a 7), copiando `templates/repo/` (incluindo `.agents/`, `.claude/` e `scripts/gates/`) e `templates/theme/` com todos os 11 `{{PLACEHOLDERS}}` substituídos.
+3. Siga o Runbook na ordem exata (Passos 1 a 7), copiando `templates/repo/` (incluindo `.agents/`, `.claude/` e `scripts/gates/`) e `templates/theme/` com todos os 13 `{{PLACEHOLDERS}}` substituídos.
 4. No Passo 7, execute `npm run gates` e a skill `wp-release-gate` do projeto gerado antes de encerrar.
 
 ## 2. Evoluir o próprio `wp-bootstrap`
-1. Preserve rigorosamente os **11 placeholders oficiais** definidos na Ficha Rápida de `INIT.md` (não introduzir placeholders sem documentá-los).
+1. Preserve rigorosamente os **13 placeholders oficiais** definidos na Ficha Rápida de `INIT.md` (não introduzir placeholders sem documentá-los).
 2. Mantenha a **fonte única da verdade**: regras determinísticas vivem em `templates/repo/scripts/gates/` e checklists em `templates/repo/.agents/skills/`; comandos/subagentes `.claude/` apenas os referenciam.
 3. Antes de finalizar qualquer evolução no kit, execute o validador automatizado:
    ```bash

@@ -52,6 +52,7 @@ yarn-error.log*
 pnpm-debug.log*
 .cache/
 wp-content/themes/{{THEME_SLUG}}/assets/js/*.map
+wp-content/themes/{{THEME_SLUG}}/assets/css/*.map
 
 # --- Sistema operacional ------------------------------------------------------
 .DS_Store

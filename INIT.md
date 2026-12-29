@@ -23,6 +23,8 @@
 | `{{CONTACT_EMAIL}}` | E-mail principal de contato/leads | `contato@dominio.com.br` | |
 | `{{THEME_COLOR}}` | Cor base do `theme-color` e manifest | `#23231A` | |
 | `{{ADMIN_FONT}}` | Fonte local do `wp-admin` (editável) | `Plus Jakarta Sans` | `Plus Jakarta Sans` |
+| `{{AGENCY_NAME}}` | Nome da agência/estúdio responsável | `apêbrands` | `apêbrands` |
+| `{{AGENCY_URL}}` | URL da agência/estúdio responsável | `https://apebrands.com.br/` | `https://apebrands.com.br/` |
 
 - **Tipo de projeto:** `[ ] Landing Page única` · `[ ] Institucional multipáginas` · `[ ] Blog / CPTs`
 - **Ambiente local:** `[ ] MAMP PRO` · `[ ] Docker` · `[ ] Outro`
@@ -77,13 +79,14 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
 ### Passo 2 — Banco, `wp-config.php`, Instalação & Plugins
 1. Gerar `wp-config.php` (ignorado no Git) baseado em `templates/repo/wp-config.sample.php`, com 8 chaves/salts aleatórios (`random_bytes`), prefixo de tabela customizado (ex.: `{{PHP_PREFIX}}_`), `DISALLOW_FILE_EDIT = true`, `FORCE_SSL_ADMIN = true` *(se HTTPS)*, `WP_POST_REVISIONS = 10`, `CORE_UPGRADE_SKIP_NEW_BUNDLED = true`, `WP_DEBUG = true`, `WP_DEBUG_LOG = true`, `WP_DEBUG_DISPLAY = false` (sem `ob_gzhandler` no PHP, pois a compressão Brotli/Gzip já vive no `.htaccess`):
    - **MAMP PRO:** checar o socket do MySQL (`php -i | grep mysqli.default_socket`) e definir `DB_HOST` como `localhost:/Applications/MAMP/tmp/mysql/mysql.sock` para funcionar tanto no Apache/PHP-FPM quanto no WP-CLI.
+   - **MAMP PRO + Homebrew PHP 8.x:** ao integrar PHP do Homebrew no MAMP PRO, aponte os symlinks de `/Applications/MAMP/bin/php/phpX.Y.Z/bin/*` para `/opt/homebrew/opt/php@8.x/bin/*` (caminho estável que evita quebra a cada `brew upgrade` de patch). Observe também que o MAMP PRO 6.9 (`x86_64`) valida a arquitetura de `modules/libphp.so` (`x86_64`) mesmo no modo CGI (onde apenas `bin/php-cgi` é executado).
    - **Importante no MAMP:** invocar WP-CLI com o binário PHP exato do projeto (ex.: `/Applications/MAMP/bin/php/php8.3.37/bin/php /opt/homebrew/bin/wp ...`) para evitar conflito de versão mínima PHP em plugins (como Contact Form 7).
 2. Instalar WordPress, ativar idioma `pt_BR` e o tema customizado.
 3. Instalar e ativar os plugins padrão e **todas as traduções `pt_BR`**:
    - Obrigatórios: `cmb2`, `duplicator`
    - Quando houver formulários: `contact-form-7`, `flamingo`
    - Rodar `wp language plugin install --all pt_BR` e `wp language plugin update --all`.
-4. Rodar os scripts de `wp-bootstrap/templates/scripts/` via `wp eval-file`:
+4. Rodar os scripts de `wp-bootstrap/templates/scripts/` via `wp eval-file` **sempre com `--url={{LOCAL_URL}}`** (evita gravar URLs `http://` em ambientes locais HTTPS; nos seeds PHP, normalizar URLs de assets com `set_url_scheme()`):
    - `setup-wp-base.php` (`timezone_string = America/Sao_Paulo`, `uploads_use_yearmonth_folders = 0`, `permalink_structure = /%postname%/`, página inicial estática **Início**, página rascunho/publicada **Política de Privacidade**, remoção de posts/páginas padrão).
    - `translate-cf7-ptbr.php` (traduz todas as 21 mensagens do Contact Form 7 para `pt-BR`).
 
@@ -92,44 +95,56 @@ Apresentar um plano objetivo por fases e **aguardar aprovação** antes de execu
    - Raiz do tema: `style.css`, `functions.php`, `page.php`, `404.php`, `index.php`
    - `page-templates/template-privacidade.php` *(quando houver Política de Privacidade / LGPD)*
    - `inc/`: `setup.php`, `defaults.php`, `cache.php`, `seo.php`, `tracking.php`, `smtp.php`, `smtp-admin.php`, `assets.php`, `cf7-integration.php`, `admin-customization.php`, `post-types.php` *(ativar no `functions.php` apenas se houver CPTs)*
-   - `assets/css/`: `tokens.css`, `login.css`, `admin.css`, `admin-color-scheme.css`
+   - `src/css/`: `tokens.css`, `login.css`, `admin.css`, `admin-color-scheme.css` *(compilados para `assets/css/` via `npm run build:css`)*
    - `assets/fonts/`: `PlusJakartaSans-Latin.woff2`, `PlusJakartaSans-LatinExt.woff2` *(se mantiver Plus Jakarta Sans)*
-2. Criar `header.php`, `footer.php`, `front-page.php`, `template-parts/sections/*.php` (e `single.php`/`archive.php` quando houver blog/CPTs) convertendo o front-end do cliente com:
+2. Criar `header.php`, `footer.php`, `front-page.php`, `template-parts/sections/*.php` (e `home.php`/`single.php`/`archive.php` quando houver blog/CPTs) convertendo o front-end do cliente com:
    - HTML semântico e acessível (WCAG AA: skip-link, landmarks, `h1` único → `h2` → `h3`, `aria-labelledby`, `aria-live`, sem `<details>` travados).
-   - Metaboxes CMB2 em `inc/cmb2-fields.php` + conteúdo inicial centralizado em `inc/defaults.php` e gravado no banco via `{{PHP_PREFIX}}_seed_front_page_defaults()`.
+   - Metaboxes CMB2 em `inc/cmb2-fields.php` + conteúdo inicial centralizado em `inc/defaults.php` e gravado no banco via `{{PHP_PREFIX}}_seed_front_page_defaults()` (sempre invocando WP-CLI com `--url={{LOCAL_URL}}`).
+   - **Contact Form 7 + Flamingo:** aproveitar as special mail-tags de `inc/cf7-integration.php` (`[_{{PHP_PREFIX}}_whatsapp_url]`, `[_{{PHP_PREFIX}}_utm_summary]`, `[_{{PHP_PREFIX}}_site_url]`) e o template base HTML responsivo `{{PHP_PREFIX}}_cf7_build_email_html()` (`use_html => true`, preheader oculto, **sem links `/wp-admin/`** no corpo). Quando o formulário não tiver campo de e-mail, definir `flamingo_email: "[your-company]"` nas *Configurações adicionais* do CF7. Se o tema exibir painel próprio em `wpcf7mailsent`, ocultar `.wpcf7 form.init .wpcf7-response-output`, `.wpcf7 form.sent .wpcf7-response-output` e `.wpcf7 form .wpcf7-response-output:empty`, e no botão "Enviar outro pedido" resetar classes (`sent`, `invalid`, `failed`, `aborted`, `spam` → `init`), `formEl.dataset.status = "init"` e limpar `.wpcf7-response-output.textContent = ""`.
    - **Atenção crítica CMB2:** nunca colocar tags HTML literais sem escape (`<em>`, `<br>`, `<title>`) em `'name'` ou `'desc'` de campos CMB2 — usar sempre `<code>&lt;em&gt;</code>` para não corromper o DOM dos metaboxes seguintes!
 
-### Passo 4 — Mini Design System CSS (`100% rem`, Zero `px`)
-- Adaptar a paleta, tipografia e escalas do cliente em `assets/css/tokens.css` mantendo `html { font-size: 100%; }` (`1rem = 16px` consistente entre front-end, `login.css`, `admin.css`, plugins e `@media` queries).
-- Construir `assets/css/main.css` consumindo exclusivamente `var(--...)` e **zero `px`**.
+### Passo 4 — Mini Design System CSS (`100% rem`, Zero `px`) & Build CSS (`esbuild`)
+- Editar exclusivamente os fontes em `wp-content/themes/{{THEME_SLUG}}/src/css/` (nunca editar arquivos minificados em `assets/css/`).
+- Adaptar a paleta, tipografia e escalas do cliente em `src/css/tokens.css` mantendo `html { font-size: 100%; }` (`1rem = 16px` consistente entre front-end, `login.css`, `admin.css`, plugins e `@media` queries).
+- Construir `src/css/main.css` consumindo exclusivamente `var(--...)` e **zero `px`**.
 - Usar `@supports` para `100svh` e `overflow-x: clip` (compatível com Biome, sem propriedades duplicadas).
-- Confirmar que `login.css` (gradiente flare suave na paleta do cliente, sem seletor de idiomas), `admin.css` (metaboxes CMB2 + `.cmb-shift-rows` + animação segura em `.inside` sem alterar altura do `.postbox-header`) e `admin-color-scheme.css` (esquema de cor selecionável em *Usuários → Perfil*, com os 4 hexadecimais de prévia sincronizados em `inc/admin-customization.php`) refletem os tokens da marca.
+- Confirmar que `src/css/login.css` (gradiente flare suave na paleta do cliente, sem seletor de idiomas), `src/css/admin.css` (metaboxes CMB2 + páginas de opções `.cmb2-options-page[class*="option-{{PHP_PREFIX}}_"]` + `.cmb-shift-rows` + animação segura em `.inside` sem alterar altura do `.postbox-header`) e `src/css/admin-color-scheme.css` (esquema de cor selecionável em *Usuários → Perfil*, com os 4 hexadecimais de prévia sincronizados em `inc/admin-customization.php`) refletem os tokens da marca.
+- Instalar dependências (`npm install`) e compilar os CSS para `assets/css/` via `npm run build:css` (`esbuild --minify --sourcemap --outdir=...`, sem `--bundle`, preservando caminhos relativos `../fonts/` e `../brand/` e mantendo `tokens.css` compartilhado).
 
 ### Passo 5 — JavaScript Moderno & Compatível (`esbuild`)
 - Colocar código-fonte em `wp-content/themes/{{THEME_SLUG}}/src/js/` (`ui.js`, e efeitos pesados/WebGL em módulo separado como `coin.js` ou `fx.js`).
-- Instalar dependências (`npm install`) e compilar via `npm run build:js` (`--bundle --format=iife --target=es2019 --minify --sourcemap`).
+- Compilar JS + CSS via `npm run build` (ou isoladamente `npm run build:js` com `--bundle --format=iife --target=es2019 --minify --sourcemap`, e `npm run watch:js` / `npm run watch:css` durante o desenvolvimento).
 - Nunca depender de CDN ou `importmap` em runtime; nunca usar `innerHTML` com dados não sanitizados; manter UI crítica 100% desacoplada de efeitos visuais.
 
 ### Passo 6 — Favicons, `og-image.jpg` e `screenshot.png`
 1. Gerar em `assets/icons/`: `favicon.svg`, `favicon.ico` (multi-resolução `16/32/48`), `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (`180×180`, fundo cheio) e `site.webmanifest`.
    - *Lição técnica macOS:* ao rasterizar SVG via `qlmanage`, aplicar máscara alfa nos cantos arredondados via PHP GD para evitar pixels brancos nos PNG/ICO.
 2. Gerar `assets/brand/og-image.jpg` (`1200×630` JPEG otimizado) e `screenshot.png` (`1200×900` PNG 4:3) usando PHP GD + FreeType com as fontes reais da marca — **e inspecionar visualmente os arquivos gerados** antes de finalizar.
-3. Rodar o seed dos campos SEO/OG no banco para que `og:title`, `og:description` e `og:image` já apareçam preenchidos no `wp-admin`.
+   - *PHP 8.5+ + GD:* **não chamar `imagedestroy()`** nas receitas de geração de favicons/`og-image.jpg` (a função foi depreciada no PHP 8.5+; o coletor de lixo libera objetos `GdImage` automaticamente).
+3. Rodar o seed dos campos SEO/OG no banco **com `--url={{LOCAL_URL}}`** para que `og:title`, `og:description` e `og:image` (já em HTTPS quando local HTTPS) apareçam preenchidos no `wp-admin`.
 
 ### Passo 7 — Cache sem Plugins, Gates & Verificação
-1. Validar `.htaccess` (Brotli/Gzip, `mod_expires`, `Cache-Control` imutável em assets versionados, `Vary`, `FileETag None`, headers de segurança) + `inc/cache.php` (transients de fragmentos para seções estáticas deixando formulários CF7 sempre dinâmicos + `ETag`/`Last-Modified`/`304`).
+1. Validar `.htaccess` (`Options -Indexes`, hardening de `xmlrpc.php`/dotfiles/tooling, Brotli/Gzip, `mod_expires`, `Cache-Control` imutável em assets versionados, `Vary`, `FileETag None`, headers de segurança incluindo `Permissions-Policy`) + `inc/cache.php` (transients de fragmentos para seções estáticas deixando formulários CF7 sempre dinâmicos + `ETag`/`Last-Modified`/`304`).
    - *Nota de produção:* se a hospedagem usar cache de página em servidor (LiteSpeed/Cloudflare APO), basta definir `define( '{{CONST_PREFIX}}_ENABLE_CACHE', false );` no `wp-config.php` de produção.
 2. Executar **todos os gates obrigatórios** (determinísticos + revisão qualitativa):
-   - `npm run build:js` (se houver `src/js/`)
-   - `npm run gates` — roda todos os gates automatizados (`gate:security`, `gate:wp`, `gate:frontend`, `gate:a11y`, `gate:perf`), incluindo **Biome** (`0 erros / 0 avisos`), `php -l` na versão PHP do servidor, `0 px` em `assets/css/`, checagens de segurança/CMB2/segredos, acessibilidade estática e performance/cache.
+   - `npm run build` (compila `src/js/` → `assets/js/` e `src/css/` → `assets/css/`)
+   - `npm run gates` — roda todos os gates automatizados (`gate:security`, `gate:wp`, `gate:frontend`, `gate:a11y`, `gate:perf`), incluindo **Biome** (`0 erros / 0 avisos`), `php -l` na versão PHP do servidor, `0 px` em `src/css/`, sincronia de bundles `assets/js/` e `assets/css/`, checagens de segurança/CMB2/segredos, acessibilidade estática e performance/cache.
    - *(Opcional com site local ativo e Lighthouse/pa11y instalados)*: `node scripts/gates/run-gates.mjs --url={{LOCAL_URL}}`
    - Executar o Release Gate qualitativo via skill `.agents/skills/wp-release-gate/SKILL.md` (no Claude Code: `/wp-gate`) garantindo parecer sem bloqueios (`BLOCK = 0`).
    - Conferir `git status` (nenhum segredo/backup/upload rastreado) — **sem commitar automaticamente**.
-3. Verificar no navegador (`{{LOCAL_URL}}`): front-end desktop e mobile, formulários CF7 → Flamingo, CMB2 pré-populado e editável, tela de login, `wp-admin` (sem Gutenberg, fonte local, metaboxes estilizados, rodapé apêbrands), favicons (site + admin + login), SEO/OG tags e página 404.
+3. Verificar no navegador (`{{LOCAL_URL}}`): front-end desktop e mobile, formulários CF7 → Flamingo, CMB2 pré-populado e editável, tela de login, `wp-admin` (sem Gutenberg, fonte local, metaboxes estilizados, rodapé {{AGENCY_NAME}}), favicons (site + admin + login), SEO/OG tags e página 404.
 
 ---
 
-## 4. Checklist de Go-Live (Migração para Produção)
+## 4. Padrões Opcionais Documentados *(aplicar conforme escopo)*
+
+- **Blog condicional:** implementar `home.php`, `archive.php` e `single.php` (aproveitando o suporte a `is_home()`, `is_archive()` e Schema.org `Article` já pronto em `inc/seo.php`). Exibir o link de Blog no menu/rodapé automaticamente apenas quando houver posts publicados — ou controlar via opção CMB2 `auto | always | never`.
+- **CPT + Carousel progressivo CSS `scroll-snap`:** para depoimentos, cases ou portfólio em `inc/post-types.php`, renderizar grid limpo até 3 itens e evoluir para trilho horizontal com `scroll-snap-type: x mandatory`, setas e contador a partir de 4 itens (zero bibliotecas externas) + link condicional no menu quando houver registros publicados.
+- **Menu mobile editorial:** drawer em tela cheia com divisórias finas (`var(--border-thin)`), itens com indicador circular + seta `→`, destaque da seção ativa sincronizado com scroll (`IntersectionObserver`) e atalhos rápidos de contato (WhatsApp/e-mail) no rodapé do drawer, mantendo trap/retorno de foco e fechamento por `Escape`.
+
+---
+
+## 5. Checklist de Go-Live (Migração para Produção)
 
 - [ ] Preparar o pacote no **Duplicator** usando a skill `.agents/skills/wp-deploy-duplicator/SKILL.md` (ou `/wp-deploy` no Claude Code) para aplicar os filtros de exclusão de pastas, arquivos e extensões antes de gerar o `.zip`.
 - [ ] Em produção, definir `WP_DEBUG = false`, `WP_DEBUG_LOG = false`, `WP_DEBUG_DISPLAY = false`, manter `DISALLOW_FILE_EDIT = true` / `FORCE_SSL_ADMIN = true` e atualizar/remover `WP_HOME` e `WP_SITEURL` locais no `wp-config.php`.

@@ -62,9 +62,9 @@ function {{PHP_PREFIX}}_hide_editor_on_front_page(): void {
 	$post_id = 0;
 
 	if ( isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$post_id = absint( $_GET['post'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_id = absint( wp_unslash( $_GET['post'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	} elseif ( isset( $_POST['post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$post_id = absint( $_POST['post_ID'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_id = absint( wp_unslash( $_POST['post_ID'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 
 	if ( $post_id && (int) get_option( 'page_on_front' ) === $post_id ) {
@@ -246,4 +246,70 @@ function {{PHP_PREFIX}}_lines_to_array( string $text ): array {
 	}
 
 	return $items;
+}
+
+/**
+ * Formata texto de copyright substituindo o token {ano} pelo ano atual no fuso do site.
+ *
+ * @param string $text Texto de rodapé contendo opcionalmente {ano}.
+ * @return string
+ */
+function {{PHP_PREFIX}}_format_copyright( string $text ): string {
+	return str_replace( '{ano}', wp_date( 'Y' ), $text );
+}
+
+/**
+ * Carrega um arquivo SVG local do tema para renderização inline de logotipo,
+ * removendo atributos fixos width/height/id da tag <svg> e removendo <title>
+ * (evita estouro de altura em SVGs exportados de Figma/Illustrator e colisão de IDs).
+ *
+ * @param string                $relative_path Caminho relativo à raiz do tema (ex.: 'assets/brand/logo.svg').
+ * @param array<string, string> $attrs         Atributos opcionais para a tag <svg> (ex.: class, aria-hidden, role, aria-label).
+ * @return string Markup SVG pronto para saída ou string vazia se o arquivo não existir.
+ */
+function {{PHP_PREFIX}}_inline_logo_svg( string $relative_path, array $attrs = array() ): string {
+	$theme_root = realpath( {{CONST_PREFIX}}_THEME_DIR );
+	$full_path  = realpath( {{CONST_PREFIX}}_THEME_DIR . '/' . ltrim( $relative_path, '/' ) );
+
+	if (
+		false === $theme_root ||
+		false === $full_path ||
+		! str_starts_with( $full_path, $theme_root . DIRECTORY_SEPARATOR ) ||
+		'svg' !== strtolower( pathinfo( $full_path, PATHINFO_EXTENSION ) ) ||
+		! is_readable( $full_path )
+	) {
+		return '';
+	}
+
+	$svg = file_get_contents( $full_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	if ( ! is_string( $svg ) || '' === trim( $svg ) ) {
+		return '';
+	}
+
+	// Remove declaração XML, DOCTYPE e tags <title> exportadas por ferramentas vetoriais.
+	$svg = (string) preg_replace( '/<\?xml[^>]*\?>/i', '', $svg );
+	$svg = (string) preg_replace( '/<!DOCTYPE[^>]*>/i', '', $svg );
+	$svg = (string) preg_replace( '#<title\b[^>]*>.*?</title>#is', '', $svg );
+
+	// Remove atributos fixos width, height e id da tag <svg> raiz e injeta atributos seguros.
+	$allowed_attr_keys = array( 'class', 'aria-hidden', 'focusable', 'role', 'aria-label' );
+	$extra_attrs       = '';
+	foreach ( $attrs as $key => $value ) {
+		$attr_key = strtolower( (string) $key );
+		if ( in_array( $attr_key, $allowed_attr_keys, true ) && '' !== (string) $value ) {
+			$extra_attrs .= sprintf( ' %s="%s"', $attr_key, esc_attr( (string) $value ) );
+		}
+	}
+
+	$svg = (string) preg_replace_callback(
+		'/<svg\b([^>]*)>/i',
+		static function ( array $matches ) use ( $extra_attrs ): string {
+			$cleaned = (string) preg_replace( '/\s+(?:width|height|id)\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $matches[1] );
+			return '<svg' . $cleaned . $extra_attrs . '>';
+		},
+		$svg,
+		1
+	);
+
+	return trim( $svg );
 }

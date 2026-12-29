@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Orquestrador determinístico de Quality Gates ({{CLIENT_NAME}} · WordPress / apêbrands).
+ * Orquestrador determinístico de Quality Gates ({{CLIENT_NAME}} · WordPress / {{AGENCY_NAME}}).
  *
  * Sem dependências externas além do stack padrão do kit (Node.js, PHP, Biome e Git).
  * Detecta automaticamente ferramentas opcionais quando disponíveis (phpcs/WPCS, lighthouse, pa11y).
@@ -336,9 +336,12 @@ function runSecurityGate() {
   const htaccessPath = path.join(ROOT, ".htaccess");
   if (fs.existsSync(htaccessPath)) {
     const ht = readText(htaccessPath);
-    const missingHeaders = ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy"].filter(
-      (h) => !ht.includes(h),
-    );
+    const missingHeaders = [
+      "X-Content-Type-Options",
+      "X-Frame-Options",
+      "Referrer-Policy",
+      "Permissions-Policy",
+    ].filter((h) => !ht.includes(h));
     if (missingHeaders.length > 0) {
       record(
         domain,
@@ -552,10 +555,22 @@ function runWpGate() {
 // =============================================================================
 // GATE 3 — FRONT-END, DESIGN SYSTEM 100% REM & JS
 // =============================================================================
+function resolveCssSourceDir() {
+  const srcCssDir = path.join(THEME_DIR, "src", "css");
+  const srcCssFiles = walkFiles(srcCssDir, (f) => f.endsWith(".css"));
+  if (srcCssFiles.length > 0) {
+    return { dir: srcCssDir, files: srcCssFiles, label: "src/css/", isSrc: true };
+  }
+  const builtCssDir = path.join(THEME_DIR, "assets", "css");
+  const builtCssFiles = walkFiles(builtCssDir, (f) => f.endsWith(".css"));
+  return { dir: builtCssDir, files: builtCssFiles, label: "assets/css/", isSrc: false };
+}
+
 function runFrontendGate() {
   const domain = "frontend";
-  const cssDir = path.join(THEME_DIR, "assets", "css");
-  const cssFiles = walkFiles(cssDir, (f) => f.endsWith(".css"));
+  const cssSource = resolveCssSourceDir();
+  const cssDir = cssSource.dir;
+  const cssFiles = cssSource.files;
   const jsSrcDir = path.join(THEME_DIR, "src", "js");
   const jsSrcFiles = walkFiles(jsSrcDir, (f) => /\.(js|mjs|ts)$/i.test(f));
 
@@ -588,7 +603,7 @@ function runFrontendGate() {
     );
   }
 
-  // 3.2 Zero 'px' em assets/css/ (ignorando comentários CSS)
+  // 3.2 Zero 'px' em src/css/ (ou fallback assets/css/) ignorando comentários CSS
   const pxHits = [];
   for (const file of cssFiles) {
     const clean = stripCssComments(readText(file));
@@ -604,7 +619,7 @@ function runFrontendGate() {
       domain,
       "BLOCK",
       "fe-zero-px",
-      `Unidades em px detectadas em assets/css/ (${pxHits.length})`,
+      `Unidades em px detectadas em ${cssSource.label} (${pxHits.length})`,
       pxHits,
     );
   } else {
@@ -612,7 +627,7 @@ function runFrontendGate() {
       domain,
       "PASS",
       "fe-zero-px",
-      `Zero ocorrências de px em ${cssFiles.length} arquivo(s) CSS.`,
+      `Zero ocorrências de px em ${cssFiles.length} arquivo(s) CSS (${cssSource.label}).`,
     );
   }
 
@@ -664,7 +679,7 @@ function runFrontendGate() {
       );
     }
   } else {
-    record(domain, "WARN", "fe-tokens-missing", "assets/css/tokens.css não encontrado.");
+    record(domain, "WARN", "fe-tokens-missing", `${cssSource.label}tokens.css não encontrado.`);
   }
 
   // 3.4 prefers-reduced-motion presente quando há animações/transições
@@ -737,6 +752,44 @@ function runFrontendGate() {
     }
   } else {
     record(domain, "PASS", "fe-js-no-src", "Sem arquivos em src/js/ (nada a compilar).");
+  }
+
+  // 3.7 CSS compilado sincronizado (mtime e cobertura de src/css/ vs assets/css/)
+  if (cssSource.isSrc) {
+    const builtCssDir = path.join(THEME_DIR, "assets", "css");
+    const missingBuiltCss = cssSource.files
+      .map((f) => path.basename(f))
+      .filter((name) => !fs.existsSync(path.join(builtCssDir, name)));
+    if (missingBuiltCss.length > 0) {
+      record(
+        domain,
+        "BLOCK",
+        "fe-css-bundle-missing",
+        `CSS fonte em src/css/ sem correspondente compilado em assets/css/ (${missingBuiltCss.length}). Execute npm run build:css.`,
+        missingBuiltCss.map((name) => `assets/css/${name}`),
+      );
+    } else {
+      const builtCssFiles = cssSource.files.map((f) => path.join(builtCssDir, path.basename(f)));
+      const newestSrc = Math.max(...cssSource.files.map((f) => fs.statSync(f).mtimeMs));
+      const newestBuilt = Math.max(...builtCssFiles.map((f) => fs.statSync(f).mtimeMs));
+      if (newestSrc > newestBuilt + 1000) {
+        record(
+          domain,
+          "BLOCK",
+          "fe-css-bundle-stale",
+          "src/css/ é mais recente que assets/css/. Execute npm run build:css antes de finalizar.",
+        );
+      } else {
+        record(
+          domain,
+          "PASS",
+          "fe-css-bundle-sync",
+          `CSS compilado em assets/css/ sincronizado com src/css/ (${builtCssFiles.length} arquivo(s)).`,
+        );
+      }
+    }
+  } else {
+    record(domain, "PASS", "fe-css-no-src", "Sem fontes em src/css/ (usando assets/css/ direto).");
   }
 }
 
@@ -858,7 +911,7 @@ function runA11yGate() {
   }
 
   // 4.4 Outline removido sem alternativa de foco (:focus-visible)
-  const cssFiles = walkFiles(path.join(THEME_DIR, "assets", "css"), (f) => f.endsWith(".css"));
+  const cssFiles = resolveCssSourceDir().files;
   const allCss = cssFiles.map(readText).join("\n");
   const removesOutline = /outline\s*:\s*(?:none|0)\b/.test(allCss);
   const hasFocusVisible = /:focus-visible\b/.test(allCss);
@@ -934,7 +987,8 @@ function runPerfGate() {
 
   // 5.2 Budget de tamanho dos bundles JS e folhas CSS
   const oversizedAssets = [];
-  const cssFiles = walkFiles(path.join(THEME_DIR, "assets", "css"), (f) => f.endsWith(".css"));
+  const builtCssFiles = walkFiles(path.join(THEME_DIR, "assets", "css"), (f) => f.endsWith(".css"));
+  const cssFiles = builtCssFiles.length > 0 ? builtCssFiles : resolveCssSourceDir().files;
   const jsFiles = walkFiles(path.join(THEME_DIR, "assets", "js"), (f) => f.endsWith(".js"));
   for (const file of cssFiles) {
     const kb = fs.statSync(file).size / 1024;

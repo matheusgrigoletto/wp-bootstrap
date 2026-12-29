@@ -18,14 +18,15 @@
 - [ ] `@media (prefers-reduced-motion: reduce)` reduz/desativa animações e transições longas.
 
 ## 3. Mini Design System CSS (`100% rem`, Zero `px`)
-- [ ] `html { font-size: 100%; }` preservado em `assets/css/tokens.css`.
-- [ ] **Zero ocorrências de `px`** em `tokens.css`, `main.css`, `login.css` e `admin.css`.
+- [ ] `html { font-size: 100%; }` preservado em `src/css/tokens.css`.
+- [ ] **Zero ocorrências de `px`** em `src/css/` (`tokens.css`, `main.css`, `login.css`, `admin.css`, `admin-color-scheme.css`).
+- [ ] Fontes editados apenas em `wp-content/themes/{{THEME_SLUG}}/src/css/` e minificados para `assets/css/` via `npm run build:css`.
 - [ ] Cores, tipografia, espaçamentos, raios, bordas, `z-index`, sombras e transições centralizados em `tokens.css` (`var(--...)`).
 - [ ] Compatibilidade progressiva com `@supports` para `100svh` e `overflow-x: clip` (sem propriedades duplicadas que quebrem Biome).
 - [ ] Layout responsivo testado sem overflow horizontal em mobile (`320px–430px`), tablet e desktop.
 
 ## 4. JavaScript & Tooling
-- [ ] Código-fonte editado apenas em `wp-content/themes/{{THEME_SLUG}}/src/js/` e compilado via `npm run build:js` (`target: es2019`).
+- [ ] Código-fonte editado apenas em `wp-content/themes/{{THEME_SLUG}}/src/js/` e compilado via `npm run build:js` (ou `npm run build`, `target: es2019`).
 - [ ] UI crítica 100% desacoplada de efeitos visuais pesados (falha em FX não quebra navegação/formulários).
 - [ ] Zero dependência de CDN externa ou `importmap` em runtime.
 - [ ] `npm run check` (**Biome**) retorna `0 erros / 0 avisos`.

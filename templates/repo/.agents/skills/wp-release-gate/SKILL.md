@@ -13,9 +13,9 @@ Executa uma auditoria completa em todas as dimensões de qualidade do projeto an
 
 ## Procedimento
 
-1. **Garantir build atualizado (se houver `src/js/`):**
+1. **Garantir build atualizado (`src/js/` e `src/css/`):**
    ```bash
-   npm run build:js
+   npm run build
    ```
 2. **Executar todos os gates determinísticos:**
    ```bash
@@ -32,7 +32,7 @@ Executa uma auditoria completa em todas as dimensões de qualidade do projeto an
    Quando o ambiente local estiver acessível, validar:
    - Front-end desktop + mobile (sem erros de console, sem overflow horizontal, imagens e fontes carregadas)
    - Formulários CF7 → registro no Flamingo (se aplicável)
-   - Tela de login (`wp-login.php`), `wp-admin` (sem Gutenberg, fonte local, metaboxes CMB2 estilizados, rodapé apêbrands)
+   - Tela de login (`wp-login.php`), `wp-admin` (sem Gutenberg, fonte local, metaboxes CMB2 estilizados, rodapé {{AGENCY_NAME}})
    - Favicons (front/admin/login), SEO/Open Graph/JSON-LD e página 404
 5. **Emitir Relatório Consolidado de Release Gate:**
 

@@ -5,7 +5,7 @@
  *
  * Política (bloqueio duro em violações invioláveis):
  * 1. BLOQUEIA edição direta em wp-admin/, wp-includes/, wp-content/plugins/
- *    e bundles compilados em wp-content/themes/{{THEME_SLUG}}/assets/js/.
+ *    e bundles compilados em wp-content/themes/{{THEME_SLUG}}/assets/js/ e assets/css/.
  * 2. EXIGE confirmação explícita (force_ask / ask) para git commit e git push.
  * 3. BLOQUEIA git add de arquivos sensíveis/ignorados (wp-config.php, .env, .sql, .zip, uploads, backups).
  * 4. BLOQUEIA comandos de escrita/remoção direta em core ou plugins de terceiros.
@@ -17,7 +17,8 @@
 
 import path from "node:path";
 
-const THEME_BUNDLE_PREFIX = "wp-content/themes/{{THEME_SLUG}}/assets/js/";
+const THEME_JS_BUNDLE_PREFIX = "wp-content/themes/{{THEME_SLUG}}/assets/js/";
+const THEME_CSS_BUNDLE_PREFIX = "wp-content/themes/{{THEME_SLUG}}/assets/css/";
 const PROTECTED_DIRS = ["wp-admin/", "wp-includes/", "wp-content/plugins/"];
 
 const AGENT_ARG = process.argv.find((arg) => arg.startsWith("--agent="));
@@ -100,10 +101,17 @@ function checkFileEdit(filePath, cwd) {
     }
   }
 
-  if (rel.startsWith(THEME_BUNDLE_PREFIX) && /\.(js|mjs|cjs|map)$/i.test(rel)) {
+  if (rel.startsWith(THEME_JS_BUNDLE_PREFIX) && /\.(js|mjs|cjs|map)$/i.test(rel)) {
     return {
       decision: "deny",
       reason: `Não editar bundles gerados diretamente (${rel}). Edite os fontes em wp-content/themes/{{THEME_SLUG}}/src/js/ e execute npm run build:js.`,
+    };
+  }
+
+  if (rel.startsWith(THEME_CSS_BUNDLE_PREFIX) && /\.(css|map)$/i.test(rel)) {
+    return {
+      decision: "deny",
+      reason: `Não editar CSS minificado gerado diretamente (${rel}). Edite os fontes em wp-content/themes/{{THEME_SLUG}}/src/css/ e execute npm run build:css.`,
     };
   }
 

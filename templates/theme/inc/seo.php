@@ -38,7 +38,7 @@ function {{PHP_PREFIX}}_get_seo_context(): array {
 	$site          = get_bloginfo( 'name' );
 	$default_title = '{{CLIENT_NAME}}';
 	$default_desc  = get_bloginfo( 'description' );
-	$default_og    = {{CONST_PREFIX}}_THEME_URI . '/assets/brand/og-image.jpg';
+	$default_og    = set_url_scheme( {{CONST_PREFIX}}_THEME_URI . '/assets/brand/og-image.jpg' );
 	$default_alt   = '{{CLIENT_NAME}}';
 
 	$seo_title   = {{PHP_PREFIX}}_get_meta( $front_id, '_{{PHP_PREFIX}}_seo_title', $default_title );
@@ -54,11 +54,59 @@ function {{PHP_PREFIX}}_get_seo_context(): array {
 		$seo_title = sprintf( '%s · %s', __( 'Página não encontrada', '{{THEME_SLUG}}' ), $site );
 		$og_title  = $seo_title;
 		$canonical = '';
+	} elseif ( is_home() && ! is_front_page() ) {
+		$posts_page_id = (int) get_option( 'page_for_posts' );
+		$blog_title    = $posts_page_id ? get_the_title( $posts_page_id ) : __( 'Blog', '{{THEME_SLUG}}' );
+		$seo_title     = sprintf( '%s · %s', $blog_title, $site );
+		$og_title      = $seo_title;
+		$canonical     = $posts_page_id ? (string) get_permalink( $posts_page_id ) : home_url( '/' );
+
+		if ( $posts_page_id ) {
+			$blog_excerpt = get_the_excerpt( $posts_page_id );
+			if ( is_string( $blog_excerpt ) && '' !== trim( $blog_excerpt ) ) {
+				$description = wp_strip_all_tags( $blog_excerpt );
+				$og_desc     = $description;
+			}
+			$blog_thumb = get_the_post_thumbnail_url( $posts_page_id, 'full' );
+			if ( is_string( $blog_thumb ) && '' !== $blog_thumb ) {
+				$og_image = $blog_thumb;
+			}
+		}
+	} elseif ( is_archive() ) {
+		$archive_title = wp_strip_all_tags( get_the_archive_title() );
+		$seo_title     = sprintf( '%s · %s', $archive_title, $site );
+		$og_title      = $seo_title;
+
+		$archive_desc = wp_strip_all_tags( get_the_archive_description() );
+		if ( '' !== trim( $archive_desc ) ) {
+			$description = trim( $archive_desc );
+			$og_desc     = $description;
+		}
+
+		if ( is_category() || is_tag() || is_tax() ) {
+			$term_link = get_term_link( get_queried_object() );
+			$canonical = is_string( $term_link ) ? $term_link : '';
+		} elseif ( is_post_type_archive() ) {
+			$pt        = get_query_var( 'post_type' );
+			$pt_slug   = is_array( $pt ) ? (string) reset( $pt ) : (string) $pt;
+			$pt_link   = '' !== $pt_slug ? get_post_type_archive_link( $pt_slug ) : '';
+			$canonical = is_string( $pt_link ) ? $pt_link : '';
+		} elseif ( is_author() ) {
+			$canonical = get_author_posts_url( get_queried_object_id() );
+		} elseif ( is_day() ) {
+			$canonical = get_day_link( (int) get_query_var( 'year' ), (int) get_query_var( 'monthnum' ), (int) get_query_var( 'day' ) );
+		} elseif ( is_month() ) {
+			$canonical = get_month_link( (int) get_query_var( 'year' ), (int) get_query_var( 'monthnum' ) );
+		} elseif ( is_year() ) {
+			$canonical = get_year_link( (int) get_query_var( 'year' ) );
+		} else {
+			$canonical = '';
+		}
 	} elseif ( ! is_front_page() && is_singular() ) {
 		$post_id   = get_queried_object_id();
 		$seo_title = sprintf( '%s · %s', get_the_title( $post_id ), $site );
 		$og_title  = $seo_title;
-		$canonical = get_permalink( $post_id );
+		$canonical = (string) get_permalink( $post_id );
 		$og_type   = 'article';
 
 		$excerpt = get_the_excerpt( $post_id );
@@ -70,7 +118,18 @@ function {{PHP_PREFIX}}_get_seo_context(): array {
 		$thumb = get_the_post_thumbnail_url( $post_id, 'full' );
 		if ( is_string( $thumb ) && '' !== $thumb ) {
 			$og_image = $thumb;
+			$thumb_id = get_post_thumbnail_id( $post_id );
+			if ( $thumb_id ) {
+				$thumb_alt = (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true );
+				if ( '' !== trim( $thumb_alt ) ) {
+					$og_alt = trim( $thumb_alt );
+				}
+			}
 		}
+	}
+
+	if ( is_string( $og_image ) && '' !== $og_image ) {
+		$og_image = set_url_scheme( $og_image );
 	}
 
 	return array(
@@ -87,13 +146,13 @@ function {{PHP_PREFIX}}_get_seo_context(): array {
 }
 
 /**
- * Controla a tag <title> na página inicial e 404.
+ * Controla a tag <title> na página inicial, blog, arquivos e 404.
  *
  * @param string $title Título atual.
  * @return string
  */
 function {{PHP_PREFIX}}_filter_document_title( $title ) {
-	if ( is_front_page() || is_404() ) {
+	if ( is_front_page() || is_404() || is_home() || is_archive() ) {
 		$seo = {{PHP_PREFIX}}_get_seo_context();
 		return $seo['title'];
 	}
@@ -152,10 +211,43 @@ function {{PHP_PREFIX}}_render_seo_tags(): void {
 			'@type'       => 'Organization',
 			'name'        => $seo['site_name'],
 			'url'         => home_url( '/' ),
-			'logo'        => {{CONST_PREFIX}}_THEME_URI . '/assets/icons/icon-512.png',
+			'logo'        => set_url_scheme( {{CONST_PREFIX}}_THEME_URI . '/assets/icons/icon-512.png' ),
 			'image'       => $seo['og_image'],
 			'description' => $seo['description'],
 			'email'       => '{{CONTACT_EMAIL}}',
+		);
+
+		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	} elseif ( is_singular( 'post' ) ) {
+		$post_id     = get_queried_object_id();
+		$author_id   = (int) get_post_field( 'post_author', $post_id );
+		$author_name = $author_id ? get_the_author_meta( 'display_name', $author_id ) : $seo['site_name'];
+		$logo_url    = set_url_scheme( {{CONST_PREFIX}}_THEME_URI . '/assets/icons/icon-512.png' );
+
+		$schema = array(
+			'@context'         => 'https://schema.org',
+			'@type'            => 'Article',
+			'headline'         => wp_strip_all_tags( get_the_title( $post_id ) ),
+			'description'      => $seo['description'],
+			'image'            => $seo['og_image'],
+			'datePublished'    => get_the_date( DATE_W3C, $post_id ),
+			'dateModified'     => get_the_modified_date( DATE_W3C, $post_id ),
+			'mainEntityOfPage' => array(
+				'@type' => 'WebPage',
+				'@id'   => $seo['canonical'],
+			),
+			'author'           => array(
+				'@type' => 'Person',
+				'name'  => '' !== trim( (string) $author_name ) ? (string) $author_name : $seo['site_name'],
+			),
+			'publisher'        => array(
+				'@type' => 'Organization',
+				'name'  => $seo['site_name'],
+				'logo'  => array(
+					'@type' => 'ImageObject',
+					'url'   => $logo_url,
+				),
+			),
 		);
 
 		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";

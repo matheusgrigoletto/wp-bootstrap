@@ -1,6 +1,8 @@
 # ==============================================================================
-# {{CLIENT_NAME}} — Regras de Performance, Cache de Navegador e WordPress
+# {{CLIENT_NAME}} — Regras de Performance, Segurança, Cache e WordPress
 # ==============================================================================
+
+Options -Indexes
 
 # --- Compressão Brotli (quando disponível no servidor) ------------------------
 <IfModule mod_brotli.c>
@@ -67,9 +69,29 @@
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 FileETag None
+
+# --- Hardening e redirect canônico (mod_rewrite) ------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Opcional: redirecionar www.{{PROD_DOMAIN}} → {{PROD_DOMAIN}} em produção
+  # RewriteCond %{HTTP_HOST} ^www\.{{PROD_DOMAIN}}$ [NC]
+  # RewriteRule ^(.*)$ https://{{PROD_DOMAIN}}/$1 [R=301,L]
+
+  # Bloqueia XML-RPC
+  RewriteRule ^xmlrpc\.php$ - [F,L]
+
+  # Bloqueia dotfiles e diretórios ocultos (exceto .well-known/ para SSL/ACME)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+  # Bloqueia pastas e arquivos de tooling/governança na raiz
+  RewriteRule ^(?:scripts|docs)(?:/|$) - [F,L]
+  RewriteRule ^(?:wp-config(?:\.sample)?\.php|wp-license\.txt|wp-readme\.html|package(?:-lock)?\.json|biome\.json|AGENTS\.md|CLAUDE\.md|README\.md)$ - [F,L]
+</IfModule>
 
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
